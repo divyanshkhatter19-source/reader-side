@@ -169,7 +169,7 @@ h2 em { color: var(--amber); }
   padding: 0 16px; text-align: center;
 }
 .mode-3d #hero { height: calc(var(--vh) * 170); }
-.mode-3d #welcome { height: calc(var(--vh) * 175); }
+.mode-3d #welcome { height: calc(var(--vh) * 150); }
 
 .kicker {
   position: absolute; top: calc(var(--vh) * 14); left: 0; right: 0;
