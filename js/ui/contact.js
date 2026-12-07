@@ -35,33 +35,49 @@ export function copyText(text) {
   return Promise.resolve(legacyCopy(text));
 }
 
-/** Copy a message, tell the visitor, then open the Instagram DM. */
+/** Copy with every method we have, inside the tap (both sync and async). */
+function copyNow(text) {
+  const ok = legacyCopy(text);
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).catch(() => {});
+  return ok || !!(navigator.clipboard && window.isSecureContext);
+}
+
+/**
+ * Instagram never lets a website type into a DM (it ignores ?text=), so:
+ * 1st tap copies the message and shows a sheet with the paste steps,
+ * 2nd tap ("Open Instagram chat") opens the DM, a fresh tap so the app opens.
+ */
 export function dmWith(message) {
-  let url = igDmUrl();
-  if (isPhone()) {
-    // Instagram doesn't officially support pre-typed DM text, but some app
-    // versions read ?text=. It's ignored otherwise, and the copy below is the
-    // fallback: visitors just long-press the message box and tap Paste.
-    url += `?text=${encodeURIComponent(message)}`;
-    // Phones: copy synchronously, then navigate inside the tap itself so the
-    // Instagram app opens the DM chat (a delayed jump loses the hand-off).
-    const ok = legacyCopy(message);
-    if (!ok && navigator.clipboard) navigator.clipboard.writeText(message).catch(() => {});
-    toast(ok ? 'Message ready ✦ if the chat is empty, long-press & Paste' : 'Opening my DMs…', message);
-    location.href = url;
-    return;
-  }
-  // Desktop: no Instagram app to catch DM links, so open the profile in a new
-  // tab (synchronously, so popup blockers allow it).
-  const win = window.open(url, '_blank');
-  if (win) win.opener = null;
-  copyText(message).then((ok) => {
-    toast(
-      ok ? 'Message copied ✦ click “Message” on my profile & paste' : 'Opening my Instagram…',
-      ok ? message : 'Couldn’t copy automatically. Click “Message” and just say hi!'
-    );
-    if (!win) setTimeout(() => { location.href = url; }, 900);
-  });
+  const copied = copyNow(message);
+  const sheet = document.getElementById('dm-sheet');
+  const phone = isPhone();
+  sheet.querySelector('.dm-msg').textContent = message;
+  sheet.querySelector('.dm-copied').textContent = copied ? '✓ Message copied' : 'Copy this message';
+  sheet.querySelector('.dm-steps').innerHTML = phone
+    ? 'In the chat, <b>long-press the message box</b> → <b>Paste</b> → <b>Send</b>.'
+    : 'On my profile click <b>Message</b>, then <b>paste</b> (⌘V / Ctrl V) and send.';
+  const go = sheet.querySelector('.dm-go');
+  go.textContent = phone ? 'Open Instagram chat' : 'Open my Instagram';
+  go.onclick = () => {
+    copyNow(message); // again, in case the clipboard was overwritten
+    const url = igDmUrl();
+    if (phone) location.href = url;
+    else { const w = window.open(url, '_blank'); if (w) w.opener = null; else location.href = url; }
+    closeDmSheet();
+  };
+  sheet.querySelector('.dm-copy').onclick = () => {
+    const ok = copyNow(message);
+    sheet.querySelector('.dm-copied').textContent = ok ? '✓ Copied again' : 'Select the text above to copy';
+  };
+  sheet.hidden = false;
+  requestAnimationFrame(() => sheet.classList.add('open'));
+}
+
+export function closeDmSheet() {
+  const sheet = document.getElementById('dm-sheet');
+  if (!sheet || sheet.hidden) return;
+  sheet.classList.remove('open');
+  setTimeout(() => { sheet.hidden = true; }, 320);
 }
 
 // The ready-made message for "Talk to me about this book": everything Divyansh
@@ -79,6 +95,9 @@ export function talkMessage(book) {
 
 // ── rant section ─────────────────────────────────────────────
 export function initRant() {
+  const sheet = document.getElementById('dm-sheet');
+  sheet.querySelectorAll('[data-close-dm]').forEach((el) => el.addEventListener('click', closeDmSheet));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDmSheet(); });
   document.querySelectorAll('[data-dm]').forEach((btn) => {
     btn.addEventListener('click', () => dmWith(btn.dataset.dm));
   });
