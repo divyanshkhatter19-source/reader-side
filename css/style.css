@@ -206,6 +206,9 @@ h2 em { color: var(--amber); }
   font-style: italic; color: var(--muted); font-size: 16px;
 }
 .mode-3d .welcome-sub { opacity: 0; }
+.welcome-hint { bottom: calc(var(--vh) * 4); color: var(--amber); font-size: 12.5px; }
+.welcome-hint i { height: 34px; }
+.mode-3d .welcome-hint { opacity: 0; position: fixed; pointer-events: none; } /* follows the 3D title, not the pinned DOM */
 
 /* the notice */
 .notice-wrap { padding: calc(var(--vh) * 18) 16px calc(var(--vh) * 22); display: grid; place-items: center; }

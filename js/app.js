@@ -174,7 +174,7 @@ function initFavourite() {
 // ── hero / welcome DOM bits (both modes) ─────────────────────
 function initStoryDom() {
   const kicker = $$('.hero-fade');
-  const welcomeSub = $('.welcome-sub');
+  const welcomeSub = $('.welcome-sub'), welcomeHint = $('.welcome-hint');
   const h1 = $('.hero-title'), h2 = $('.welcome-title');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const turb = $('#liquid-turb'), disp = $('#liquid-disp');
@@ -190,6 +190,8 @@ function initStoryDom() {
       const a = Math.min(1, Math.max(0, (vh * 0.35 - r.top) / (vh * 0.4)));
       const out = Math.min(1, Math.max(0, (vh * 0.9 - r.bottom) / (vh * 0.5)));
       welcomeSub.style.opacity = a * (1 - out);
+      const ah = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.35))); // the hint shows with the title
+      if (welcomeHint) welcomeHint.style.opacity = ah * (1 - out);
     } else if (!reduced) {
       // 2D fallback: letters drift apart, the welcome text ripples via an SVG filter.
       h1.style.letterSpacing = `${p * 0.18}em`;
