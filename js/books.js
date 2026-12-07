@@ -245,6 +245,15 @@ export const BOOKS = [
     spoilerFreeInsight: '',
     coverImage: 'covers/white-nights.jpg',
   },
+  {
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    status: 'read',
+    genre: 'classics',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/pride-and-prejudice.jpg',
+  },
 
   // ── Poetry, Prose & Quiet Reads ─────────────────────────────
   {
