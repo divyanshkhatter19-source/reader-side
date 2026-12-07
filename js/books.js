@@ -267,21 +267,21 @@ export const BOOKS = [
   },
   {
     title: 'Shifting Clouds',
-    author: '',
+    author: 'Ashoke Mitra',
     status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/shifting-clouds.jpg',
   },
   {
     title: 'From Where I See',
-    author: '',
+    author: 'Ajay Yadav',
     status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/from-where-i-see.jpg',
   },
 ];
 
