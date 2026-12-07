@@ -120,10 +120,10 @@ export function statusTexture(status) {
   g.letterSpacing = '8px';
   g.fillText('READING STATUS', 384, s.sub ? 58 : 66);
   g.letterSpacing = '0px';
-  let size = 92;
+  let size = s.sub ? 82 : 92;
   g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`;
   while (g.measureText(s.main).width > 620 && size > 40) { size -= 2; g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`; }
-  const mainY = s.sub ? 132 : 150;
+  const mainY = s.sub ? 120 : 150;
   g.shadowColor = s.dot; g.shadowBlur = 18;
   g.fillStyle = s.color;
   g.fillText(s.main, 384 + 16, mainY);
@@ -131,9 +131,9 @@ export function statusTexture(status) {
   const w = g.measureText(s.main).width;
   g.fillStyle = s.dot; g.beginPath(); g.arc(384 + 16 - w / 2 - 28, mainY - 4, 10, 0, Math.PI * 2); g.fill();
   if (s.sub) {
-    g.fillStyle = '#a9b8cc';
-    g.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
-    g.fillText(s.sub, 384, 196);
+    g.fillStyle = '#c9d7ea';
+    g.font = 'italic 600 46px "Cormorant Garamond", Georgia, serif';
+    g.fillText(s.sub, 384, 190);
   }
   const t = tex(c); t.anisotropy = 4; return t;
 }
