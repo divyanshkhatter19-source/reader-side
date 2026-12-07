@@ -330,6 +330,7 @@ export function paperbackCover(book, img, W = 512) {
   if (img) {
     const r = Math.max(W / img.naturalWidth, H / img.naturalHeight);
     const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
   } else g.drawImage(coverCanvas(book, W), 0, 0, W, H);
   const x = W * 0.045; // the score line where the cover bends at the spine
@@ -342,8 +343,8 @@ export function paperbackCover(book, img, W = 512) {
   hg.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = hg; g.fillRect(0, 0, x * 2.2, H);
   const sh = g.createLinearGradient(0, 0, W, H); // gloss
-  sh.addColorStop(0.25, 'rgba(255,255,255,0)'); sh.addColorStop(0.42, 'rgba(255,255,255,0.10)');
-  sh.addColorStop(0.5, 'rgba(255,255,255,0.03)'); sh.addColorStop(0.7, 'rgba(255,255,255,0)');
+  sh.addColorStop(0.25, 'rgba(255,255,255,0)'); sh.addColorStop(0.42, 'rgba(255,255,255,0.035)');
+  sh.addColorStop(0.5, 'rgba(255,255,255,0.01)'); sh.addColorStop(0.7, 'rgba(255,255,255,0)');
   g.fillStyle = sh; g.fillRect(0, 0, W, H);
   g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = Math.max(1, W / 300); // slight edge wear
   g.strokeRect(0.5, 0.5, W - 1, H - 1);

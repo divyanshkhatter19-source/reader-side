@@ -29,7 +29,7 @@ export async function createWorld({ books, genres, match, onOpen, onHud }) {
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  let dprCap = { high: 1.75, mid: 1.5, low: 1.2 }[tier];
+  let dprCap = { high: 2, mid: 2, low: 1.5 }[tier];
   let pr = Math.min(devicePixelRatio || 1, dprCap);
 
   // overlay (hero + welcome) in screen pixels
