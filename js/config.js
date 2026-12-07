@@ -22,5 +22,7 @@ export const CONFIG = {
   formspreeId: '',
 };
 
-export const igDmUrl = () => `https://ig.me/m/${CONFIG.instagram}`;
-export const igProfileUrl = () => `https://instagram.com/${CONFIG.instagram}`;
+// Instagram's ig.me/m/ DM links break in normal browsers ("page isn't
+// available"), so "DM me" buttons open the profile, where visitors tap Message.
+export const igProfileUrl = () => `https://www.instagram.com/${CONFIG.instagram}/`;
+export const igDmUrl = igProfileUrl;

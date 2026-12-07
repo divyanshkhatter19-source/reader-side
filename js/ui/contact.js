@@ -45,8 +45,8 @@ export function dmWith(message) {
   if (!isTouch()) { win = window.open(url, '_blank'); if (win) win.opener = null; }
   copyText(message).then((ok) => {
     toast(
-      ok ? 'Message copied ✦ paste it in my DMs' : 'Opening my DMs…',
-      ok ? `“${message}”` : 'Couldn’t copy automatically, just say hi!'
+      ok ? 'Message copied ✦ tap “Message” on my profile & paste' : 'Opening my Instagram…',
+      ok ? `“${message}”` : 'Couldn’t copy automatically. Tap “Message” and just say hi!'
     );
     if (isTouch()) setTimeout(() => { location.href = url; }, 1300);
     else if (!win) setTimeout(() => { location.href = url; }, 900);
