@@ -37,13 +37,17 @@ export function copyText(text) {
 
 /** Copy a message, tell the visitor, then open the Instagram DM. */
 export function dmWith(message) {
-  const url = igDmUrl();
+  let url = igDmUrl();
   if (isPhone()) {
+    // Instagram doesn't officially support pre-typed DM text, but some app
+    // versions read ?text=. It's ignored otherwise, and the copy below is the
+    // fallback: visitors just long-press the message box and tap Paste.
+    url += `?text=${encodeURIComponent(message)}`;
     // Phones: copy synchronously, then navigate inside the tap itself so the
     // Instagram app opens the DM chat (a delayed jump loses the hand-off).
     const ok = legacyCopy(message);
     if (!ok && navigator.clipboard) navigator.clipboard.writeText(message).catch(() => {});
-    toast(ok ? 'Message copied ✦ paste it in the chat' : 'Opening my DMs…', `“${message}”`);
+    toast(ok ? 'Message ready ✦ if the chat is empty, long-press & Paste' : 'Opening my DMs…', message);
     location.href = url;
     return;
   }
@@ -54,13 +58,24 @@ export function dmWith(message) {
   copyText(message).then((ok) => {
     toast(
       ok ? 'Message copied ✦ click “Message” on my profile & paste' : 'Opening my Instagram…',
-      ok ? `“${message}”` : 'Couldn’t copy automatically. Click “Message” and just say hi!'
+      ok ? message : 'Couldn’t copy automatically. Click “Message” and just say hi!'
     );
     if (!win) setTimeout(() => { location.href = url; }, 900);
   });
 }
 
-export const talkMessage = (book) => `Hey! I want to talk about ${book.title} 📖`;
+// The ready-made message for "Talk to me about this book": everything Divyansh
+// needs to know, so the visitor never has to type it out.
+const SHELF = {
+  read: 'you’ve read it',
+  reading: 'you’re reading it right now',
+  'to-read': 'it’s on your To Read pile (the one sitting in your wardrobe 👀)',
+};
+export function talkMessage(book) {
+  const by = book.author ? ` by ${book.author}` : '';
+  const fav = book.favourite ? ' (your favourite book!)' : '';
+  return `Hey Divyansh! 👋 I found your library website and I want to talk about “${book.title}”${by}${fav}. I saw ${SHELF[book.status] || 'it on your shelf'}. 📖`;
+}
 
 // ── rant section ─────────────────────────────────────────────
 export function initRant() {
