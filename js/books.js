@@ -198,7 +198,7 @@ export const BOOKS = [
   {
     title: 'Too Good to Be True',
     author: 'Prajakta Koli',
-    status: 'read',
+    status: 'to-read',
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
@@ -248,7 +248,7 @@ export const BOOKS = [
   {
     title: 'White Nights',
     author: 'Fyodor Dostoevsky',
-    status: 'read',
+    status: 'to-read',
     genre: 'classics',
     note: '',
     spoilerFreeInsight: '',
