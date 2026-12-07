@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 const vert = /* glsl */ `
-  uniform float uTime, uProgress, uSize, uPR;
+  uniform float uTime, uProgress, uSize, uPR, uFade;
   uniform vec2 uRes, uPointer;
   uniform float uPointer_on;
   attribute vec4 aRand;
@@ -32,7 +32,7 @@ const vert = /* glsl */ `
     gl_PointSize = uSize * uPR * (1.0 - t * 0.55) * (0.8 + aRand.w * 0.45);
     vec3 ember = mix(vec3(0.66, 0.32, 0.25), vec3(0.79, 0.56, 0.3), aRand.y);
     vColor = mix(aColor, ember, smoothstep(0.02, 0.35, t));
-    vAlpha = (1.0 - smoothstep(0.45, 1.0, t)) * (0.85 + 0.15 * sin(uTime * 3.0 + aRand.x * 30.0) * t * 4.0);
+    vAlpha = uFade * (1.0 - smoothstep(0.45, 1.0, t)) * (0.85 + 0.15 * sin(uTime * 3.0 + aRand.x * 30.0) * t * 4.0);
   }`;
 
 const frag = /* glsl */ `
@@ -59,13 +59,22 @@ export function createHero({ scene, tier }) {
     vertexShader: vert, fragmentShader: frag,
     transparent: true, depthWrite: false, depthTest: false,
     uniforms: {
-      uTime: { value: 0 }, uProgress: { value: 1 }, uSize: { value: 3 }, uPR: { value: 1 },
+      uTime: { value: 0 }, uProgress: { value: 1 }, uSize: { value: 3 }, uPR: { value: 1 }, uFade: { value: 1 },
       uRes: { value: new THREE.Vector2(1, 1) }, uPointer: { value: new THREE.Vector2(-9999, -9999) },
       uPointer_on: { value: 0 },
     },
   });
   let points = null;
   let builtW = 0;
+  // crisp copy of the same text (device-pixel canvas), shown while the title is at rest
+  const sharpCanvas = document.createElement('canvas');
+  const sharpTex = new THREE.CanvasTexture(sharpCanvas);
+  sharpTex.colorSpace = THREE.SRGBColorSpace;
+  sharpTex.minFilter = THREE.LinearFilter; sharpTex.generateMipmaps = false;
+  const sharp = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({
+    map: sharpTex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, opacity: 0,
+  }));
+  sharp.renderOrder = 3; sharp.frustumCulled = false; scene.add(sharp);
 
   function build(w, h, pr) {
     builtW = w;
@@ -82,14 +91,27 @@ export function createHero({ scene, tier }) {
     const lh = size * 0.98;
     const y0 = h * 0.47 - ((lines.length - 1) * lh) / 2;
     ctx.textBaseline = 'middle';
-    lines.forEach((line, li) => {
-      let x = w / 2 - widthAt(line, size) / 2;
-      line.forEach((seg) => {
-        ctx.font = fontFor(seg, size); ctx.fillStyle = seg.c;
-        ctx.fillText(seg.t, x, y0 + li * lh);
-        x += ctx.measureText(seg.t).width;
+    const paint = (c, k) => {
+      c.textBaseline = 'middle';
+      lines.forEach((line, li) => {
+        let x = w / 2 - widthAt(line, size) / 2;
+        line.forEach((seg) => {
+          ctx.font = fontFor(seg, size);
+          const segW = ctx.measureText(seg.t).width;
+          c.font = fontFor(seg, size * k); c.fillStyle = seg.c;
+          c.fillText(seg.t, x * k, (y0 + li * lh) * k);
+          x += segW;
+        });
       });
-    });
+    };
+    paint(ctx, 1);
+    const k = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    sharpCanvas.width = Math.round(w * k); sharpCanvas.height = Math.round(h * k);
+    const sctx = sharpCanvas.getContext('2d');
+    sctx.clearRect(0, 0, sharpCanvas.width, sharpCanvas.height);
+    paint(sctx, k);
+    sharpTex.needsUpdate = true;
+    sharp.scale.set(w, h, 1);
     const data = ctx.getImageData(0, 0, w, h).data;
     let filled = 0;
     for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (data[(y * w + x) * 4 + 3] > 128) filled++;
@@ -133,7 +155,12 @@ export function createHero({ scene, tier }) {
       u.uProgress.value = Math.min(1, Math.max(progress, introE * 0.85));
       u.uPointer.value.set(pointer.ox, pointer.oy);
       u.uPointer_on.value += ((pointer.active ? 1 : 0) - u.uPointer_on.value) * 0.12;
-      if (points) points.visible = u.uProgress.value < 0.999;
+      // at rest: crisp text; once it starts to crumble (intro or scroll), the particles take over
+      const rest = 1 - Math.min(1, u.uProgress.value / 0.03);
+      sharp.material.opacity = rest;
+      sharp.visible = rest > 0.001;
+      u.uFade.value = 1 - rest;
+      if (points) points.visible = u.uProgress.value < 0.999 && rest < 0.999;
     },
   };
 }
