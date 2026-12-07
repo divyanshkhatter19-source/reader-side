@@ -1,4 +1,4 @@
-import { CONFIG, igDmUrl } from '../config.js';
+import { CONFIG, igDmUrl, isPhone } from '../config.js';
 
 // ── toast ─────────────────────────────────────────────────────
 let toastTimer;
@@ -35,21 +35,28 @@ export function copyText(text) {
   return Promise.resolve(legacyCopy(text));
 }
 
-const isTouch = () => matchMedia('(pointer: coarse)').matches;
-
 /** Copy a message, tell the visitor, then open the Instagram DM. */
 export function dmWith(message) {
   const url = igDmUrl();
-  let win = null;
-  // Desktop: open the tab synchronously so popup blockers allow it.
-  if (!isTouch()) { win = window.open(url, '_blank'); if (win) win.opener = null; }
+  if (isPhone()) {
+    // Phones: copy synchronously, then navigate inside the tap itself so the
+    // Instagram app opens the DM chat (a delayed jump loses the hand-off).
+    const ok = legacyCopy(message);
+    if (!ok && navigator.clipboard) navigator.clipboard.writeText(message).catch(() => {});
+    toast(ok ? 'Message copied ✦ paste it in the chat' : 'Opening my DMs…', `“${message}”`);
+    location.href = url;
+    return;
+  }
+  // Desktop: no Instagram app to catch DM links, so open the profile in a new
+  // tab (synchronously, so popup blockers allow it).
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
   copyText(message).then((ok) => {
     toast(
-      ok ? 'Message copied ✦ tap “Message” on my profile & paste' : 'Opening my Instagram…',
-      ok ? `“${message}”` : 'Couldn’t copy automatically. Tap “Message” and just say hi!'
+      ok ? 'Message copied ✦ click “Message” on my profile & paste' : 'Opening my Instagram…',
+      ok ? `“${message}”` : 'Couldn’t copy automatically. Click “Message” and just say hi!'
     );
-    if (isTouch()) setTimeout(() => { location.href = url; }, 1300);
-    else if (!win) setTimeout(() => { location.href = url; }, 900);
+    if (!win) setTimeout(() => { location.href = url; }, 900);
   });
 }
 

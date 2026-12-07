@@ -22,7 +22,12 @@ export const CONFIG = {
   formspreeId: '',
 };
 
-// Instagram's ig.me/m/ DM links break in normal browsers ("page isn't
-// available"), so "DM me" buttons open the profile, where visitors tap Message.
 export const igProfileUrl = () => `https://www.instagram.com/${CONFIG.instagram}/`;
-export const igDmUrl = igProfileUrl;
+
+// ig.me/m/<handle> opens the DM chat, but only when the Instagram app can catch
+// it (phones, incl. Instagram's in-app browser). Desktop browsers show "page
+// isn't available", so computers get the profile (with its Message button).
+export const isPhone = () =>
+  /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS
+export const igDmUrl = () => (isPhone() ? `https://ig.me/m/${CONFIG.instagram}` : igProfileUrl());
