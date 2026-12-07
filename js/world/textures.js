@@ -97,6 +97,47 @@ export function signTexture(name, fav) {
   const t = tex(c); t.anisotropy = 4; return t;
 }
 
+// Brass "reading status" plaque that floats above each book.
+export const STATUS_TEXT = {
+  read: { main: 'READ', sub: '', color: '#f3dcaa', dot: '#e3aa4e' },
+  reading: { main: 'CURRENTLY READING', sub: '', color: '#ffb3a3', dot: '#e2553f' },
+  'to-read': { main: 'TO READ', sub: '(sitting in my wardrobe)', color: '#cfe0f5', dot: '#8fa6c4' },
+};
+export function statusTexture(status) {
+  const s = STATUS_TEXT[status] || STATUS_TEXT.read;
+  const [c, g] = mk(768, 256);
+  const lg = g.createLinearGradient(0, 0, 0, 256);
+  lg.addColorStop(0, '#2c1c11'); lg.addColorStop(1, '#150d08');
+  g.fillStyle = lg; g.fillRect(0, 0, 768, 256);
+  g.strokeStyle = '#c99a52'; g.lineWidth = 8; g.strokeRect(6, 6, 756, 244);
+  g.lineWidth = 2; g.strokeStyle = 'rgba(201,154,82,.6)'; g.strokeRect(20, 20, 728, 216);
+  [[34, 34], [734, 34], [34, 222], [734, 222]].forEach(([x, y]) => { // rivets
+    g.fillStyle = '#d9ad66'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
+  });
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#b98f55';
+  g.font = '26px "Courier Prime", monospace';
+  g.letterSpacing = '8px';
+  g.fillText('READING STATUS', 384, s.sub ? 58 : 66);
+  g.letterSpacing = '0px';
+  let size = 92;
+  g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`;
+  while (g.measureText(s.main).width > 620 && size > 40) { size -= 2; g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`; }
+  const mainY = s.sub ? 132 : 150;
+  g.shadowColor = s.dot; g.shadowBlur = 18;
+  g.fillStyle = s.color;
+  g.fillText(s.main, 384 + 16, mainY);
+  g.shadowBlur = 0;
+  const w = g.measureText(s.main).width;
+  g.fillStyle = s.dot; g.beginPath(); g.arc(384 + 16 - w / 2 - 28, mainY - 4, 10, 0, Math.PI * 2); g.fill();
+  if (s.sub) {
+    g.fillStyle = '#a9b8cc';
+    g.font = 'italic 500 34px "Cormorant Garamond", Georgia, serif';
+    g.fillText(s.sub, 384, 196);
+  }
+  const t = tex(c); t.anisotropy = 4; return t;
+}
+
 export function endWindowTexture() {
   const [c, g] = mk(512, 512);
   g.fillStyle = '#140d08'; g.fillRect(0, 0, 512, 512);

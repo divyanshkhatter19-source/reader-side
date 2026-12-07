@@ -2,7 +2,7 @@ import { GENRES } from '../books.js';
 import { coverURL } from '../covers.js';
 import { dmWith, talkMessage } from './contact.js';
 
-const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read' };
+const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read · sitting in my wardrobe' };
 const genreName = (id) => (GENRES.find((g) => g.id === id) || {}).name || id;
 const isFavGenre = (id) => !!(GENRES.find((g) => g.id === id) || {}).favourite;
 

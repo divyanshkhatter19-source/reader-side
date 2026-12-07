@@ -3,7 +3,13 @@
 import { BOOKS } from '../books.js';
 import { coverURL, paletteFor } from '../covers.js';
 
-const STATUS_LABEL = { read: 'Read', reading: 'Reading', 'to-read': 'To read' };
+const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read' };
+const plaque = (s) => `
+  <span class="g-plaque s-${s}" aria-hidden="true">
+    <span class="gp-k">Reading status</span>
+    <span class="gp-main">${STATUS_LABEL[s]}</span>
+    ${s === 'to-read' ? '<span class="gp-sub">(sitting in my wardrobe)</span>' : ''}
+  </span>`;
 let items = [];
 
 export function buildGrid(container, onOpen) {
@@ -30,7 +36,7 @@ export function buildGrid(container, onOpen) {
     el.style.setProperty('--spine', p.bottom);
     el.style.setProperty('--accent', p.accent);
     el.setAttribute('aria-label', `${book.title}${book.author ? ' by ' + book.author : ''}, ${STATUS_LABEL[book.status]}`);
-    el.innerHTML = `
+    el.innerHTML = `${plaque(book.status)}
       <span class="b3d">
         <span class="b-front"><img alt="" loading="lazy" decoding="async"></span>
         <span class="b-spine"></span>
@@ -38,8 +44,7 @@ export function buildGrid(container, onOpen) {
         ${book.favourite ? '<span class="b-fav">★</span>' : ''}
         ${book.status === 'reading' ? '<span class="b-ribbon"></span>' : ''}
       </span>
-      <span class="g-title">${book.title}</span>
-      <span class="g-status s-${book.status}">${STATUS_LABEL[book.status]}</span>`;
+      <span class="g-title">${book.title}</span>`;
     el.addEventListener('click', () => {
       el.classList.remove('spin'); void el.offsetWidth; el.classList.add('spin');
       setTimeout(() => onOpen(book), 380);
