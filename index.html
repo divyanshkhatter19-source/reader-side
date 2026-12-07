@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Reader Side of Divyansh</title>
+  <meta name="description" content="Walk through Divyansh's personal library: the books he's read, is reading and wants to read. Tap a book, rant about it, or suggest the next one.">
+  <meta name="theme-color" content="#0f0a07">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph / link previews. Replace SITE_URL with your live address (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Divyansh's Library">
+  <meta property="og:title" content="The Reader Side of Divyansh">
+  <meta property="og:description" content="A candle-lit walk through my bookshelf. Tap a book, rant about it, or suggest my next read.">
+  <meta property="og:url" content="https://divyanshkhatter19-source.github.io/reader-side/">
+  <meta property="og:image" content="https://divyanshkhatter19-source.github.io/reader-side/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Reader Side of Divyansh: a personal library">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Reader Side of Divyansh">
+  <meta name="twitter:description" content="A candle-lit walk through my bookshelf. Tap a book, rant about it, or suggest my next read.">
+  <meta name="twitter:image" content="https://divyanshkhatter19-source.github.io/reader-side/og-image.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="atmos" aria-hidden="true"></div>
+
+  <!-- ─────────── Sticky toolbar ─────────── -->
+  <header id="toolbar" aria-label="Library toolbar">
+    <nav class="tb-scroll">
+      <button class="tb-chip" data-status="all" type="button">All Books <span class="n"></span></button>
+      <button class="tb-chip tb-genres" id="tb-genres" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <span class="tb-label">Genres</span>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <button class="tb-chip" data-status="read" type="button">Read <span class="n"></span></button>
+      <button class="tb-chip" data-status="reading" type="button"><i class="dot-live" aria-hidden="true"></i>Reading <span class="n"></span></button>
+      <button class="tb-chip" data-status="to-read" type="button">To Read <span class="n"></span></button>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <a class="tb-chip tb-link" href="#suggest" data-goto="#suggest">Suggest</a>
+      <a class="tb-chip tb-link" href="#rant" data-goto="#rant">Talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ─────────── 1. Hero ─────────── -->
+    <section id="hero" class="story">
+      <div class="pin">
+        <p class="kicker hero-fade">A personal library <span aria-hidden="true">·</span> <span data-count>27</span> books &amp; counting</p>
+        <h1 class="hero-title">The Reader Side of <em>Divyansh</em></h1>
+        <p class="scroll-hint hero-fade"><span>Scroll to turn the page</span><i aria-hidden="true"></i></p>
+      </div>
+    </section>
+
+    <!-- ─────────── 2. Welcome ─────────── -->
+    <section id="welcome" class="story">
+      <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+        <filter id="liquid" x="-10%" y="-20%" width="120%" height="140%">
+          <feTurbulence id="liquid-turb" type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3"/>
+          <feDisplacementMap id="liquid-disp" in="SourceGraphic" scale="8"/>
+        </filter>
+      </svg>
+      <div class="pin">
+        <h2 class="welcome-title"><span class="wt-small">Welcome to</span> <span class="wt-big">Divyansh's Library</span></h2>
+        <p class="welcome-sub">Mind the dust. Touch everything. Every book here has a story about me in it.</p>
+      </div>
+    </section>
+
+    <!-- ─────────── 3. The library ─────────── -->
+    <section id="library" class="story">
+      <div class="notice-wrap">
+        <aside class="notice reveal interactive" aria-label="Notice from the librarian">
+          <span class="notice-pin" aria-hidden="true"></span>
+          <p class="notice-head">Notice <span>by order of the librarian</span></p>
+          <p class="notice-text">If you are a self-help reader, close this website cause' I am an anti self-help guy.</p>
+          <p class="notice-foot">No “7 habits”. No “morning routines”. Only novels, ache &amp; plot twists.</p>
+          <span class="notice-stamp" aria-hidden="true">Banned<br>here</span>
+        </aside>
+      </div>
+
+      <div id="aisle-track" aria-hidden="false">
+        <div class="hud-pin">
+          <div id="hud" class="interactive">
+            <div class="hud-left">
+              <span class="hud-genre"></span>
+              <span class="hud-count">00 / 00</span>
+            </div>
+            <p class="hud-empty">No books match this filter (yet). Try another shelf.</p>
+            <div class="hud-right">
+              <span class="hud-hint"><b>Tap</b> a book to open it <span aria-hidden="true">·</span> <b>swipe</b> it to spin</span>
+              <button type="button" class="hud-all" data-open-overlay>See all as a shelf</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="library-grid-home"></div>
+    </section>
+
+    <!-- ─────────── Favourite ─────────── -->
+    <section id="favourite" class="section">
+      <div class="fav-wrap">
+        <button type="button" class="fav-book reveal" aria-label="Open my favourite book">
+          <span class="fav-aura" aria-hidden="true"></span>
+          <span class="b3d big">
+            <span class="b-front"><img alt=""></span>
+            <span class="b-spine"></span>
+            <span class="b-pages"></span>
+          </span>
+        </button>
+        <div class="fav-text reveal">
+          <p class="eyebrow"><span class="fav-badge">★ Favourite</span></p>
+          <h2>The one that<br><em>stayed.</em></h2>
+          <p class="fav-meta"><span class="fav-title"></span> <span class="fav-author"></span></p>
+          <p class="fav-genre-line">It's why <strong class="fav-genre"></strong> is my favourite genre.</p>
+          <blockquote class="fav-note"></blockquote>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary fav-talk">Talk to me about this book</button>
+            <button type="button" class="btn btn-ghost fav-open">Open its card</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Suggest ─────────── -->
+    <section id="suggest" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Request slip</p>
+        <h2>Suggest me a <em>book.</em></h2>
+        <p class="lede">Something that wrecked you, kept you up, or that you think I'd argue with. (Not self-help. We've been over this.)</p>
+      </div>
+      <div class="slip reveal">
+        <form id="suggest-form" name="suggest" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="on">
+          <input type="hidden" name="form-name" value="suggest">
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="slip-head"><span>Library request slip</span><span>No. <span data-count>27</span>+1</span></div>
+          <label class="field">
+            <span>Your name or Instagram handle</span>
+            <input name="from" required maxlength="80" placeholder="@bookworm" autocomplete="nickname">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>The book</span>
+              <input name="book" required maxlength="140" placeholder="Title">
+            </label>
+            <label class="field">
+              <span>Author <i>(optional)</i></span>
+              <input name="author" maxlength="100" placeholder="Who wrote it">
+            </label>
+          </div>
+          <label class="field">
+            <span>Why should I read it?</span>
+            <textarea name="why" rows="4" maxlength="1200" placeholder="Convince me. Spoilers will be confiscated."></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit"><span>File my suggestion</span></button>
+        </form>
+        <div id="suggest-done" class="slip-done" hidden aria-live="polite">
+          <div class="done-stamp" aria-hidden="true">Received</div>
+          <p class="done-title">Thank you! <span class="done-book"></span> is on the “to consider” pile.</p>
+          <p class="done-saved">I'll read your reasons and probably reply in DMs.</p>
+          <p class="done-fallback">This site couldn't save it, but you can send it straight to my DMs (it's already written for you).</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary done-dm">Send it in my DMs</button>
+            <button type="button" class="btn btn-ghost done-again">Suggest another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Rant ─────────── -->
+    <section id="rant" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">The complaints desk is open</p>
+        <h2>Rant or talk <em>to me.</em></h2>
+        <p class="lede">Ending ruined your week? Hated a book I loved? Need someone to scream with about a plot twist? My DMs are a safe space for book feelings.</p>
+      </div>
+      <div class="rant-prompts reveal">
+        <button type="button" class="prompt" data-dm="Hey Divyansh! I need to rant about a book ending that ruined me: ">An ending that ruined me</button>
+        <button type="button" class="prompt" data-dm="Hey Divyansh! Unpopular opinion: this book is overrated: ">An overrated book</button>
+        <button type="button" class="prompt" data-dm="Hey Divyansh! I saw this plot twist coming from page 10: ">A twist I saw coming</button>
+        <button type="button" class="prompt" data-dm="Hey Divyansh! This character lives in my head rent-free: ">A character I can't stop thinking about</button>
+        <button type="button" class="prompt" data-dm="Hey Divyansh! Let's talk books. Currently reading: ">Just talk books</button>
+      </div>
+      <div class="rant-cta reveal">
+        <button type="button" class="btn btn-primary btn-big" data-dm="Hey Divyansh! I came from your library site and I need to talk about a book 📚">Open my DMs</button>
+        <p class="small">I'll copy a message for you first. Instagram doesn't let websites pre-fill DMs, so just paste it. <a data-ig-profile href="#">{handle}</a></p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-mark">The Reader Side of <em>Divyansh</em></p>
+      <p class="small">Built for readers who arrived from Instagram. <a data-ig-profile href="#">{handle}</a></p>
+      <p class="small dim">No self-help books were shelved in the making of this site.</p>
+    </footer>
+  </main>
+
+  <!-- ─────────── Global view: every book ─────────── -->
+  <div id="shelf-overlay" class="shelf-overlay" hidden role="dialog" aria-modal="true" aria-label="All books">
+    <div class="overlay-head">
+      <div>
+        <p class="eyebrow">The whole shelf</p>
+        <h2>Every book, <em>at once.</em></h2>
+      </div>
+      <button type="button" class="overlay-close icon-btn" aria-label="Back to the library">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+    </div>
+    <div id="shelf-grid-wrap">
+      <div class="grid-head">
+        <h2 class="grid-title">The Shelves</h2>
+        <p class="filter-label"></p>
+      </div>
+      <div id="shelf-grid" class="book-grid"></div>
+      <p class="empty-shelf" hidden>No books on this shelf (yet). Try another filter, or <a href="#suggest" data-goto="#suggest">suggest one</a>.</p>
+    </div>
+  </div>
+
+  <!-- ─────────── Genre picker ─────────── -->
+  <div id="genre-sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Choose a genre">
+    <div class="sheet-backdrop" data-close-sheet></div>
+    <div class="sheet-panel">
+      <div class="sheet-grip" aria-hidden="true"></div>
+      <p class="eyebrow">Browse by genre</p>
+      <div class="genre-list"></div>
+    </div>
+  </div>
+
+  <!-- ─────────── Book card ─────────── -->
+  <div id="card-layer" class="card-layer" hidden role="dialog" aria-modal="true" aria-label="Book details">
+    <div class="card-backdrop" data-close></div>
+    <div class="card-stage">
+      <article class="card">
+        <div class="card-glare" aria-hidden="true"></div>
+        <div class="card-scroll">
+          <div class="card-cover"><img alt=""></div>
+          <div class="card-body">
+            <p class="card-catalog"></p>
+            <div class="card-tags">
+              <span class="card-status"></span>
+              <span class="card-fav">★ Favourite</span>
+            </div>
+            <h3 class="card-title"></h3>
+            <p class="card-author"></p>
+            <p class="card-genre"></p>
+            <div class="card-note">
+              <span class="label">Divyansh's note</span>
+              <p></p>
+            </div>
+            <div class="insight" hidden>
+              <button type="button" class="insight-btn">
+                <span class="seal" aria-hidden="true">✦</span>
+                <span>Give me a spoiler-free insight</span>
+              </button>
+              <div class="insight-panel" aria-live="polite">
+                <span class="label">Spoiler-free, promise</span>
+                <p class="insight-text"></p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary card-talk">Talk to me about this book</button>
+            <p class="card-small">Copies a message, then opens my Instagram DMs.</p>
+          </div>
+        </div>
+      </article>
+      <button type="button" class="card-close icon-btn" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <p class="toast-title"></p>
+    <p class="toast-sub"></p>
+  </div>
+
+  <noscript><p class="noscript">This library needs JavaScript to open its doors. Say hi on Instagram instead!</p></noscript>
+</body>
+</html>
