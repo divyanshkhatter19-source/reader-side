@@ -121,7 +121,7 @@ export async function createWorld({ books, genres, match, onOpen, onHud }) {
     renderer.autoClear = false;
     renderer.clear();
     if (drawLib) {
-      renderer.toneMappingExposure = 1.0 * reveal;
+      renderer.toneMappingExposure = 1.15;
       const hud = library.update(dt, time, travel, reveal, pointer, pr);
       renderer.render(library.scene, library.camera);
       const key = hud.book ? `${hud.book.genre}|${hud.index}|${hud.total}` : `-|0|${hud.total}`;

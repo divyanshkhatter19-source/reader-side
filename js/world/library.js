@@ -15,10 +15,15 @@ const lerp = (a, b, t) => a + (b - a) * t;
 export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const gsap = window.gsap;
   const scene = new THREE.Scene();
-  const fogColor = new THREE.Color('#120b07');
+  const fogColor = new THREE.Color('#efe2cc'); // sunlit haze
   scene.fog = new THREE.FogExp2(fogColor, 0.075);
   const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 70);
   camera.position.set(0, EYE, START_Z);
+  // the library fades in out of the page's cream paper (instead of out of the dark)
+  const veil = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({
+    color: '#f6efe3', transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false,
+  }));
+  veil.position.z = -0.1; veil.renderOrder = 999; camera.add(veil); scene.add(camera);
   const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const glow = T.glowTexture();
 
@@ -27,8 +32,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const zFar = -fullLen, zNear = 9;
   const L = zNear - zFar, zMid = (zNear + zFar) / 2;
 
-  const woodMat = new THREE.MeshLambertMaterial({ color: '#3b2415' });
-  const darkMat = new THREE.MeshLambertMaterial({ color: '#1a100a' });
+  const woodMat = new THREE.MeshLambertMaterial({ color: '#b98350' });
+  const darkMat = new THREE.MeshLambertMaterial({ color: '#e3d1b4' });
 
   const floorTex = T.woodFloor(); floorTex.repeat.set(1, L / 2.2); floorTex.anisotropy = maxAniso;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(HALF * 2, L), new THREE.MeshLambertMaterial({ map: floorTex }));
@@ -78,7 +83,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
 
   // decorative spines on the walls
   const widthScale = { high: 1, mid: 1.35, low: 1.75 }[tier];
-  const leather = ['#5a1f1b', '#2f3b2a', '#1f2c3d', '#6b4423', '#3d2a3f', '#7a5a2e', '#2a2420', '#4a3a26', '#5c3b31', '#22333a', '#6e2a2a', '#8a6a3a'];
+  const leather = ['#a8513f', '#c9a14a', '#5b86a8', '#8a9a7a', '#c97f6b', '#e5d6b8', '#3e5a7a', '#7a3b32', '#b9ad94', '#d8b36a', '#6f8a62', '#9c7a9a'];
   const spineData = [];
   [-1, 1].forEach((s) => shelfYs.slice(0, rows).forEach((y, ri) => {
     const maxH = ((CEIL - 0.5) / rows) - 0.06;
@@ -108,7 +113,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   // pendant lamps + glow points + floor pools
   const lampZs = [];
   for (let z = zNear - 2; z > zFar; z -= 5.2) lampZs.push(z);
-  const shades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.17, 0.16, 16, 1, true), new THREE.MeshLambertMaterial({ color: '#7a5a2a', side: THREE.DoubleSide }), lampZs.length);
+  const shades = new THREE.InstancedMesh(new THREE.ConeGeometry(0.17, 0.16, 16, 1, true), new THREE.MeshLambertMaterial({ color: '#c39a5e', side: THREE.DoubleSide }), lampZs.length);
   const cords = new THREE.InstancedMesh(box, darkMat, lampZs.length);
   const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1),
     new THREE.MeshBasicMaterial({ map: glow, color: '#ffb46a', transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false }), lampZs.length);
@@ -166,7 +171,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const dust = new THREE.Points(dustGeo, dustMat); dust.frustumCulled = false; scene.add(dust);
 
   // lights: a lantern you carry + a reading lamp on the book in focus
-  scene.add(new THREE.HemisphereLight('#ffd8a8', '#140a05', 0.55));
+  scene.add(new THREE.HemisphereLight('#fff4e2', '#c9a77c', 1.7));
+  const sun = new THREE.DirectionalLight('#ffe9c8', 1.1); sun.position.set(-2, 6, 4); scene.add(sun);
   const lantern = new THREE.PointLight('#ffb36b', 7, 9, 1.4); scene.add(lantern);
   const reading = new THREE.PointLight('#ffd29a', 9, 6, 1.5); scene.add(reading);
 
@@ -181,7 +187,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const statusMats = {};
   ['read', 'reading', 'to-read'].forEach((s) => {
     const t = T.statusTexture(s); t.anisotropy = maxAniso;
-    statusMats[s] = new THREE.MeshStandardMaterial({ map: t, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.55, roughness: 0.5 });
+    statusMats[s] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); // crisp, exact colours
   });
   const TAG_W = 0.66, TAG_H = 0.22, TAG_Y = BH / 2 + 0.24;
   const tagGeo = new THREE.BoxGeometry(TAG_W, TAG_H, 0.03);
@@ -268,7 +274,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
 
   // genre signs
   const signs = new Map();
-  const chainMat = new THREE.MeshBasicMaterial({ color: '#6b5232' });
+  const chainMat = new THREE.MeshBasicMaterial({ color: '#9a7a52' });
   genres.forEach((g) => {
     const grp = new THREE.Group();
     const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.43, 0.04), [darkMat, darkMat, darkMat, darkMat,
@@ -468,6 +474,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
       dustMat.uniforms.uTime.value = time;
       dustMat.uniforms.uPR.value = pr;
       scene.fog.density = 0.075 + (1 - reveal) * 0.25;
+      veil.material.opacity = 1 - reveal * reveal * (3 - 2 * reveal);
+      veil.visible = veil.material.opacity > 0.004;
 
       const steps = 2, h = Math.min(dt, 1 / 30) / steps;
       objects.forEach((o) => {

@@ -57,7 +57,7 @@ const vert = /* glsl */ `
 export function createLiquid({ scene }) {
   const canvas = document.createElement('canvas');
   const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
+  // raw sRGB in, raw sRGB out: the shader writes canvas colours as-is
   tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
   const mat = new THREE.ShaderMaterial({
     vertexShader: vert, fragmentShader: frag,
@@ -90,12 +90,12 @@ export function createLiquid({ scene }) {
     const total = small * 1.6 + big.length * size * 0.96;
     let y = h * 0.47 - total / 2 + small / 2;
     ctx.font = `italic 500 ${small}px "Cormorant Garamond", Georgia, serif`;
-    ctx.fillStyle = '#e9ad5a';
+    ctx.fillStyle = '#a8513f';
     ctx.fillText('— Welcome to —', w / 2, y);
     y += small * 1.1 + size * 0.5;
     ctx.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`;
-    ctx.shadowColor = 'rgba(255,190,110,0.35)'; ctx.shadowBlur = size * 0.25;
-    ctx.fillStyle = '#f2e6cc';
+    ctx.shadowColor = 'rgba(168,81,63,0.15)'; ctx.shadowBlur = size * 0.25;
+    ctx.fillStyle = '#3a2a20';
     big.forEach((t, i) => ctx.fillText(t, w / 2, y + i * size * 0.96));
     tex.needsUpdate = true;
   }

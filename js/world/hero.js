@@ -30,7 +30,7 @@ const vert = /* glsl */ `
     p.xy += normalize(d + 1e-4) * f * 42.0;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
     gl_PointSize = uSize * uPR * (1.0 - t * 0.55) * (0.8 + aRand.w * 0.45);
-    vec3 ember = mix(vec3(1.0, 0.62, 0.25), vec3(1.0, 0.85, 0.55), aRand.y);
+    vec3 ember = mix(vec3(0.66, 0.32, 0.25), vec3(0.79, 0.56, 0.3), aRand.y);
     vColor = mix(aColor, ember, smoothstep(0.02, 0.35, t));
     vAlpha = (1.0 - smoothstep(0.45, 1.0, t)) * (0.85 + 0.15 * sin(uTime * 3.0 + aRand.x * 30.0) * t * 4.0);
   }`;
@@ -47,7 +47,7 @@ const frag = /* glsl */ `
 
 function lineSets(w) {
   const narrow = w < 700;
-  const P = '#efe3c8', A = '#e9ad5a';
+  const P = '#3a2a20', A = '#a8513f';
   return narrow
     ? [[{ t: 'The Reader', c: P }], [{ t: 'Side of', c: P }], [{ t: 'Divyansh', c: A, i: true }]]
     : [[{ t: 'The Reader Side', c: P }], [{ t: 'of ', c: P }, { t: 'Divyansh', c: A, i: true }]];
