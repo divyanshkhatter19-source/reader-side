@@ -62,3 +62,7 @@ Each book is one block:
 | `js/covers.js` | Procedural covers |
 
 Performance: the pixel ratio is capped, particle and dust counts scale with the device tier, and the resolution drops automatically if frames lag. Rendering stops when nothing 3D is on screen. Without WebGL, with reduced motion turned on, or if the CDN fails, the site shows the 2D version.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
