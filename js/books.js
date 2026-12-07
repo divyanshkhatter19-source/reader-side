@@ -214,6 +214,15 @@ export const BOOKS = [
     spoilerFreeInsight: '',
     coverImage: 'covers/king-of-wrath.jpg',
   },
+  {
+    title: 'The Notebook',
+    author: 'Nicholas Sparks',
+    status: 'read',
+    genre: 'romance',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/the-notebook.jpg',
+  },
 
   // ── Fantasy ──────────────────────────────────────────────────
   {
@@ -300,6 +309,15 @@ export const BOOKS = [
     note: '',
     spoilerFreeInsight: '',
     coverImage: 'covers/from-where-i-see.jpg',
+  },
+  {
+    title: 'A Beautiful Mind',
+    author: 'Sylvia Nasar',
+    status: 'read',
+    genre: 'poetry',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/a-beautiful-mind.jpg',
   },
 ];
 
