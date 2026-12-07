@@ -15,11 +15,11 @@ export const CONFIG = {
   //   'netlify'   → Netlify Forms only (host on Netlify)
   //   'formspree' → Formspree only (set formspreeId below)
   //   'dm'        → no storage: copy the suggestion & open your DMs
-  formMode: 'auto',
+  formMode: 'formspree',
 
   // Optional: your Formspree form id, e.g. 'xyzabcd' from
   // https://formspree.io/f/xyzabcd — works on GitHub Pages.
-  formspreeId: '',
+  formspreeId: 'xnpvnjnb',
 };
 
 export const igProfileUrl = () => `https://www.instagram.com/${CONFIG.instagram}/`;
