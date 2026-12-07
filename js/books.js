@@ -36,7 +36,7 @@ export const BOOKS = [
     favourite: true,
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/a-thousand-splendid-suns.jpg',
   },
   {
     title: 'The Kite Runner',
@@ -45,7 +45,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-kite-runner.jpg',
   },
   {
     title: 'As Long as the Lemon Trees Grow',
@@ -54,7 +54,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/as-long-as-the-lemon-trees-grow.jpg',
   },
   {
     title: 'The Stationery Shop of Tehran',
@@ -63,7 +63,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-stationery-shop-of-tehran.jpg',
   },
   {
     title: 'A Little Life',
@@ -72,7 +72,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/a-little-life.jpg',
   },
   {
     title: 'A Man Called Ove',
@@ -81,7 +81,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/a-man-called-ove.jpg',
   },
   {
     title: 'And the Mountains Echoed',
@@ -90,7 +90,7 @@ export const BOOKS = [
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/and-the-mountains-echoed.jpg',
   },
 
   // ── Mystery & Thriller ───────────────────────────────────────
@@ -101,7 +101,7 @@ export const BOOKS = [
     genre: 'mystery',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/a-good-girl-s-guide-to-murder.jpg',
   },
   {
     title: 'Never Lie',
@@ -110,7 +110,7 @@ export const BOOKS = [
     genre: 'mystery',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/never-lie.jpg',
   },
   {
     title: 'The Silent Patient',
@@ -119,7 +119,7 @@ export const BOOKS = [
     genre: 'mystery',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-silent-patient.jpg',
   },
   {
     title: 'Verity',
@@ -128,7 +128,7 @@ export const BOOKS = [
     genre: 'mystery',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/verity.jpg',
   },
   {
     title: 'The Boyfriend',
@@ -137,7 +137,7 @@ export const BOOKS = [
     genre: 'mystery',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-boyfriend.jpg',
   },
 
   // ── Romance ──────────────────────────────────────────────────
@@ -148,7 +148,7 @@ export const BOOKS = [
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/it-happened-one-summer.jpg',
   },
   {
     title: 'The Fine Print',
@@ -157,7 +157,7 @@ export const BOOKS = [
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-fine-print.jpg',
   },
   {
     title: 'Things We Never Got Over',
@@ -166,7 +166,7 @@ export const BOOKS = [
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/things-we-never-got-over.jpg',
   },
   {
     title: 'It Ends With Us',
@@ -175,7 +175,7 @@ export const BOOKS = [
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/it-ends-with-us.jpg',
   },
   {
     title: 'It Starts With Us',
@@ -184,16 +184,16 @@ export const BOOKS = [
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/it-starts-with-us.jpg',
   },
   {
     title: 'Too Good to Be True',
-    author: '',
+    author: 'Prajakta Koli',
     status: 'read',
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/too-good-to-be-true.jpg',
   },
   {
     title: 'King of Wrath',
@@ -203,7 +203,7 @@ export const BOOKS = [
     tag: 'dark romance',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/king-of-wrath.jpg',
   },
 
   // ── Fantasy ──────────────────────────────────────────────────
@@ -214,7 +214,7 @@ export const BOOKS = [
     genre: 'fantasy',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/harry-potter-the-series.jpg',
   },
 
   // ── Classics & Sci-Fi ────────────────────────────────────────
@@ -225,7 +225,7 @@ export const BOOKS = [
     genre: 'classics',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/the-time-machine.jpg',
   },
   {
     title: 'White Nights',
@@ -234,36 +234,36 @@ export const BOOKS = [
     genre: 'classics',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/white-nights.jpg',
   },
 
   // ── Poetry, Prose & Quiet Reads ─────────────────────────────
   {
     title: 'Warmth',
-    author: '',
+    author: 'Rithvik Singh',
     status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/warmth.jpg',
   },
   {
     title: "I Don't Love You Anymore",
-    author: '',
+    author: 'Rithvik Singh',
     status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/i-don-t-love-you-anymore.jpg',
   },
   {
     title: "Asmara's Summer",
-    author: '',
+    author: 'Andaleeb Wajid',
     status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
-    coverImage: '',
+    coverImage: 'covers/asmara-s-summer.jpg',
   },
   {
     title: 'Shifting Clouds',

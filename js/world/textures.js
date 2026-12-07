@@ -62,8 +62,8 @@ export function spineDecorTexture() {
 
 export function pagesTexture() {
   const [c, g] = mk(64, 256);
-  g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, 64, 256);
-  for (let x = 0; x < 64; x += 2) { g.fillStyle = `rgba(120,90,50,${0.08 + Math.random() * 0.12})`; g.fillRect(x, 0, 1, 256); }
+  g.fillStyle = '#f2e9d4'; g.fillRect(0, 0, 64, 256);
+  for (let x = 0; x < 64; x += 2) { g.fillStyle = `rgba(120,90,50,${0.04 + Math.random() * 0.08})`; g.fillRect(x, 0, 1, 256); }
   return tex(c);
 }
 

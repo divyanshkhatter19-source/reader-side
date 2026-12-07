@@ -268,6 +268,150 @@ export async function fontsReady(timeout = 2500) {
     document.fonts.load('600 64px "Cormorant Garamond"'),
     document.fonts.load('italic 600 64px "Cormorant Garamond"'),
     document.fonts.load('18px "Courier Prime"'),
+    document.fonts.load('700 40px "Newsreader"'),
   ]).catch(() => {});
   await Promise.race([loads, new Promise((r) => setTimeout(r, timeout))]);
 }
+
+// ═════════════════════════════════════════════════════════════
+//  Paperback look: real cover photo + matching spine + back cover
+// ═════════════════════════════════════════════════════════════
+const imgCache = new Map();
+/** Loads book.coverImage (same-origin). Resolves to an <img> or null. */
+export function loadCover(book) {
+  if (!book.coverImage) return Promise.resolve(null);
+  if (imgCache.has(book.id)) return imgCache.get(book.id);
+  const pr = new Promise((res) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => res(img);
+    img.onerror = () => res(null);
+    img.src = book.coverImage;
+  });
+  imgCache.set(book.id, pr);
+  return pr;
+}
+
+const toneCache = new Map();
+/** Spine colours sampled from the cover's left edge (paperback spines continue the cover). */
+export function spineTone(book, img) {
+  if (toneCache.has(book.id)) return toneCache.get(book.id);
+  let bg = paletteFor(book).bottom, rgb = null;
+  if (img) {
+    try {
+      const c = document.createElement('canvas'); c.width = 16; c.height = 96;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      const nw = img.naturalWidth;
+      g.drawImage(img, nw * 0.03, 0, nw * 0.1, img.naturalHeight, 0, 0, 16, 96);
+      const d = g.getImageData(0, 0, 16, 96).data;
+      // dominant colour (mode of a coarse histogram), not the muddy average
+      const bins = new Map();
+      for (let i = 0; i < d.length; i += 4) {
+        const k = (d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5);
+        const e = bins.get(k) || [0, 0, 0, 0];
+        e[0] += d[i]; e[1] += d[i + 1]; e[2] += d[i + 2]; e[3]++; bins.set(k, e);
+      }
+      let best = null; bins.forEach((e) => { if (!best || e[3] > best[3]) best = e; });
+      rgb = best.slice(0, 3).map((v) => Math.round(v / best[3]));
+      bg = `rgb(${rgb.join(',')})`;
+    } catch { /* tainted canvas: keep palette */ }
+  }
+  const lum = rgb ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 0.2;
+  const tone = { bg, ink: lum > 0.58 ? '#1b140e' : '#f7f0e3', light: lum > 0.58 };
+  toneCache.set(book.id, tone);
+  return tone;
+}
+
+/** Paperback front: the cover art with a hinge crease and laminate sheen. */
+export function paperbackCover(book, img, W = 512) {
+  const H = Math.round(W * 1.5);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  if (img) {
+    const r = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * r, h = img.naturalHeight * r;
+    g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  } else g.drawImage(coverCanvas(book, W), 0, 0, W, H);
+  const x = W * 0.045; // the score line where the cover bends at the spine
+  const hg = g.createLinearGradient(0, 0, x * 2.2, 0);
+  hg.addColorStop(0, 'rgba(0,0,0,0.28)');
+  hg.addColorStop(0.42, 'rgba(0,0,0,0.05)');
+  hg.addColorStop(0.47, 'rgba(255,255,255,0.22)');
+  hg.addColorStop(0.5, 'rgba(0,0,0,0.30)');
+  hg.addColorStop(0.56, 'rgba(255,255,255,0.10)');
+  hg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = hg; g.fillRect(0, 0, x * 2.2, H);
+  const sh = g.createLinearGradient(0, 0, W, H); // gloss
+  sh.addColorStop(0.25, 'rgba(255,255,255,0)'); sh.addColorStop(0.42, 'rgba(255,255,255,0.10)');
+  sh.addColorStop(0.5, 'rgba(255,255,255,0.03)'); sh.addColorStop(0.7, 'rgba(255,255,255,0)');
+  g.fillStyle = sh; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = Math.max(1, W / 300); // slight edge wear
+  g.strokeRect(0.5, 0.5, W - 1, H - 1);
+  return c;
+}
+
+/** Paperback spine (landscape, text runs along the width): title, author, publisher mark. */
+export function paperbackSpine(book, tone, H = 512) {
+  const W = Math.round(H / 7.5);
+  const c = document.createElement('canvas'); c.width = H; c.height = W;
+  const g = c.getContext('2d');
+  g.fillStyle = tone.bg; g.fillRect(0, 0, H, W);
+  const sg = g.createLinearGradient(0, 0, 0, W); // two crease lines + soft roundness
+  sg.addColorStop(0, 'rgba(0,0,0,0.35)'); sg.addColorStop(0.08, 'rgba(255,255,255,0.12)');
+  sg.addColorStop(0.12, 'rgba(0,0,0,0.08)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.06)');
+  sg.addColorStop(0.88, 'rgba(0,0,0,0.08)'); sg.addColorStop(0.92, 'rgba(255,255,255,0.12)');
+  sg.addColorStop(1, 'rgba(0,0,0,0.35)');
+  g.fillStyle = sg; g.fillRect(0, 0, H, W);
+  g.fillStyle = ctxPattern(g); g.fillRect(0, 0, H, W);
+
+  g.fillStyle = tone.ink; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const author = (book.author || '').split(' ').slice(-1)[0].toUpperCase();
+  g.font = `${W * 0.3}px "Courier Prime", monospace`;
+  const aw = author ? g.measureText(author).width : 0;
+  const logo = W * 0.5;
+  const avail = H - W * 0.5 - aw - logo - W * 1.0;
+  const title = book.title.replace(/\s*\(.*\)$/, '').toUpperCase();
+  let size = W * 0.46;
+  g.font = `700 ${size}px "Newsreader", Georgia, serif`;
+  while (g.measureText(title).width > avail && size > 8) { size -= 1; g.font = `700 ${size}px "Newsreader", Georgia, serif`; }
+  g.fillText(title, W * 0.35, W / 2 + 1);
+  if (author) {
+    g.globalAlpha = 0.85; g.font = `${W * 0.3}px "Courier Prime", monospace`;
+    g.fillText(author, H - logo - W * 0.55 - aw, W / 2 + 1); g.globalAlpha = 1;
+  }
+  // tiny publisher mark at the foot
+  g.beginPath(); g.arc(H - logo / 2 - W * 0.22, W / 2, logo * 0.36, 0, Math.PI * 2);
+  g.fillStyle = tone.light ? '#1b140e' : '#f2e6cf'; g.fill();
+  g.fillStyle = tone.bg; g.font = `700 ${logo * 0.42}px "Newsreader", Georgia, serif`; g.textAlign = 'center';
+  g.fillText('D', H - logo / 2 - W * 0.22, W / 2 + 1);
+  return c;
+}
+
+/** Paperback back cover: blurb lines, a pull quote, barcode. */
+export function paperbackBack(book, tone, W = 256) {
+  const H = Math.round(W * 1.5);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = tone.bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 0, W, H);
+  g.fillStyle = ctxPattern(g); g.fillRect(0, 0, W, H);
+  const u = W / 256;
+  g.fillStyle = tone.ink; g.textAlign = 'center';
+  g.font = `italic 600 ${15 * u}px "Cormorant Garamond", Georgia, serif`;
+  wrap(g, `“${book.title}”`, W - 50 * u).slice(0, 2).forEach((l, i) => g.fillText(l, W / 2, 46 * u + i * 17 * u));
+  g.globalAlpha = 0.32;
+  for (let i = 0; i < 9; i++) {
+    const w = (i % 4 === 3 ? 0.55 : 0.78 + ((i * 37) % 10) / 100) * (W - 56 * u);
+    g.fillRect((W - w) / 2, 96 * u + i * 13 * u, w, 4 * u);
+  }
+  g.globalAlpha = 1;
+  // barcode
+  const bx = W - 92 * u, by = H - 70 * u;
+  g.fillStyle = '#fbfaf6'; g.fillRect(bx, by, 70 * u, 44 * u);
+  g.fillStyle = '#111';
+  let x = bx + 6 * u;
+  for (let i = 0; x < bx + 64 * u; i++) { const w = ((i * 7) % 3 + 1) * 0.9 * u; if (i % 2 === 0) g.fillRect(x, by + 5 * u, w, 30 * u); x += w + 0.8 * u; }
+  return c;
+}
+
+function ctxPattern(g) { return g.createPattern(grainCanvas(), 'repeat'); }

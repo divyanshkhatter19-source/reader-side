@@ -1,6 +1,6 @@
 import { BOOKS, GENRES } from './books.js';
 import { CONFIG, igDmUrl, igProfileUrl } from './config.js';
-import { fontsReady, coverURL } from './covers.js';
+import { fontsReady, coverURL, loadCover, spineTone } from './covers.js';
 import { initCard, openCard } from './ui/card.js';
 import { buildGrid, filterGrid } from './ui/grid.js';
 import { initRant, initSuggest, dmWith, talkMessage } from './ui/contact.js';
@@ -158,6 +158,7 @@ function initFavourite() {
   const sec = $('#favourite');
   if (!fav) { sec.hidden = true; return; }
   coverURL(fav).then((u) => ($('.fav-book .b-front img', sec).src = u));
+  loadCover(fav).then((im) => { if (im) $('.fav-book .b3d', sec).style.setProperty('--spine', spineTone(fav, im).bg); });
   $('.fav-title', sec).textContent = fav.title;
   $('.fav-author', sec).textContent = fav.author ? `by ${fav.author}` : '';
   const g = GENRES.find((x) => x.id === fav.genre);

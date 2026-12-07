@@ -1,7 +1,7 @@
 // The "global view": every book as a CSS-3D object in a grid.
 // Also used as the whole library in the 2D fallback.
 import { BOOKS } from '../books.js';
-import { coverURL, paletteFor } from '../covers.js';
+import { coverURL, paletteFor, loadCover, spineTone } from '../covers.js';
 
 const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read' };
 const plaque = (s) => `
@@ -21,6 +21,7 @@ export function buildGrid(container, onOpen) {
           const img = en.target.querySelector('img');
           const book = BOOKS[en.target.dataset.index];
           coverURL(book).then((u) => { img.src = u; });
+          loadCover(book).then((im) => { if (im) en.target.style.setProperty('--spine', spineTone(book, im).bg); });
           io.unobserve(en.target);
         });
       }, { rootMargin: '300px' })

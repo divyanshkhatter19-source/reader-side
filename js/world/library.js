@@ -1,10 +1,10 @@
 // The library: a candle-lit aisle between tall shelves. Your books float
 // face-out along the aisle, one genre per section, under hanging signs.
 import * as THREE from 'three';
-import { coverCanvas, spineCanvas, paletteFor } from '../covers.js';
+import { paletteFor, loadCover, spineTone, paperbackCover, paperbackSpine, paperbackBack } from '../covers.js';
 import * as T from './textures.js';
 
-const BW = 0.64, BH = 0.95, BD = 0.16;      // book size
+const BW = 0.62, BH = 0.95, BD = 0.12;      // paperback size
 const HALF = 2.0, CEIL = 3.7, EYE = 1.55;   // corridor
 const SPACING = 2.35, SIGN_GAP = 2.4, VIEW = 2.35;
 const START_Z = 4.2;
@@ -190,20 +190,39 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
 
   books.forEach((book) => {
     const p = paletteFor(book);
-    const coverTex = new THREE.CanvasTexture(coverCanvas(book, coverSize));
-    coverTex.colorSpace = THREE.SRGBColorSpace; coverTex.anisotropy = maxAniso;
-    const spineTex = new THREE.CanvasTexture(spineCanvas(book, 384));
-    spineTex.colorSpace = THREE.SRGBColorSpace;
-    spineTex.center.set(0.5, 0.5); spineTex.rotation = Math.PI / 2;
-    const backTex = T.backCoverTexture(p.bottom);
-    const coverMat = new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.55, emissive: '#ffffff', emissiveMap: coverTex, emissiveIntensity: book.favourite ? 0.22 : 0.1 });
+    // paperback: glossy laminated cover, spine + back in the cover's own colour
+    const makeTex = (canvas, spine) => {
+      const t = new THREE.CanvasTexture(canvas);
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = maxAniso;
+      if (spine) { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; }
+      return t;
+    };
+    const skin = (img) => {
+      const tone = spineTone(book, img);
+      return {
+        cover: makeTex(paperbackCover(book, img, coverSize)),
+        spine: makeTex(paperbackSpine(book, tone, 512), true),
+        back: makeTex(paperbackBack(book, tone, 256)),
+      };
+    };
+    const first = skin(null);
+    const coverMat = new THREE.MeshStandardMaterial({ map: first.cover, roughness: 0.36, emissive: '#ffffff', emissiveMap: first.cover, emissiveIntensity: book.favourite ? 0.22 : 0.1 });
+    const spineMat = new THREE.MeshStandardMaterial({ map: first.spine, roughness: 0.4 });
+    const backMat = new THREE.MeshStandardMaterial({ map: first.back, roughness: 0.45 });
     const mats = [
-      pagesMat,                                                              // +x fore-edge
-      new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.6 }),     // -x spine
-      pagesMat, pagesMat,                                                    // top / bottom
-      coverMat,                                                              // +z front
-      new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.7 }),      // -z back
+      pagesMat,            // +x fore-edge
+      spineMat,            // -x spine
+      pagesMat, pagesMat,  // top / bottom
+      coverMat,            // +z front
+      backMat,             // -z back
     ];
+    loadCover(book).then((img) => {
+      if (!img) return;
+      const s = skin(img);
+      [[coverMat, first.cover, s.cover], [spineMat, first.spine, s.spine], [backMat, first.back, s.back]].forEach(([m, old, t]) => {
+        m.map = t; if (m === coverMat) m.emissiveMap = t; m.needsUpdate = true; old.dispose();
+      });
+    });
     const mesh = new THREE.Mesh(bookGeo, mats);
     mesh.userData.bookIndex = book.index;
     const pivot = new THREE.Group(); pivot.add(mesh);
@@ -243,7 +262,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     objects.push({
       book, group, pivot, mesh, halo, pool, coverMat, tag,
       rx: 0, ry: 0, rz: 0, wx: 0, wy: 0, wz: 0, py: 0, vy: 0,
-      hover: 0, visible: true, slot: null, phase: Math.random() * 6.28, loaded: !book.coverImage,
+      hover: 0, visible: true, slot: null, phase: Math.random() * 6.28,
     });
   });
 
@@ -472,14 +491,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
         if (o.mesh.userData.ribbon) o.mesh.userData.ribbon.rotation.x = Math.sin(time * 1.6 + o.phase) * 0.2;
         if (o.book.favourite) o.halo.material.opacity = 0.4 + Math.sin(time * 1.5) * 0.1;
         o.pool.position.y = -o.group.position.y / o.group.scale.y + 0.015;
-        // real cover images load lazily when you get close
-        if (!o.loaded && Math.abs(o.group.position.z - camera.position.z) < 14) {
-          o.loaded = true;
-          new THREE.TextureLoader().load(o.book.coverImage, (tx) => {
-            tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = maxAniso;
-            o.coverMat.map = tx; o.coverMat.emissiveMap = tx; o.coverMat.needsUpdate = true;
-          });
-        }
       });
       signs.forEach((sg) => { if (sg.group.userData.glow) sg.group.userData.glow.material.opacity = 0.45 + Math.sin(time * 1.4) * 0.12; });
 
