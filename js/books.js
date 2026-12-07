@@ -139,6 +139,15 @@ export const BOOKS = [
     spoilerFreeInsight: '',
     coverImage: 'covers/the-boyfriend.jpg',
   },
+  {
+    title: 'The Witness',
+    author: 'Nora Roberts',
+    status: 'read',
+    genre: 'mystery',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/the-witness.jpg',
+  },
 
   // ── Romance ──────────────────────────────────────────────────
   {
