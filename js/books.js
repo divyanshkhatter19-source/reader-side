@@ -18,8 +18,8 @@
 // ═════════════════════════════════════════════════════════════
 
 export const GENRES = [
-  { id: 'literary', name: 'Literary & Historical Fiction', favourite: true },
-  { id: 'mystery',  name: 'Mystery & Thriller' },
+  { id: 'literary', name: 'Literary & Historical Fiction' },
+  { id: 'mystery',  name: 'Mystery & Thriller', favourite: true },
   { id: 'romance',  name: 'Romance' },
   { id: 'fantasy',  name: 'Fantasy' },
   { id: 'classics', name: 'Classics & Sci-Fi' },
@@ -27,7 +27,7 @@ export const GENRES = [
 ];
 
 export const BOOKS = [
-  // ── Literary & Historical Fiction ★ favourite genre ─────────
+  // ── Literary & Historical Fiction ────────────────────────────
   {
     title: 'A Thousand Splendid Suns',
     author: 'Khaled Hosseini',
@@ -93,7 +93,7 @@ export const BOOKS = [
     coverImage: 'covers/and-the-mountains-echoed.jpg',
   },
 
-  // ── Mystery & Thriller ───────────────────────────────────────
+  // ── Mystery & Thriller ★ favourite genre ─────────────────────
   {
     title: "A Good Girl's Guide to Murder",
     author: 'Holly Jackson',

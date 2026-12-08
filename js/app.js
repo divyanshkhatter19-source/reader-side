@@ -161,8 +161,14 @@ function initFavourite() {
   loadCover(fav).then((im) => { if (im) $('.fav-book .b3d', sec).style.setProperty('--spine', spineTone(fav, im).bg); });
   $('.fav-title', sec).textContent = fav.title;
   $('.fav-author', sec).textContent = fav.author ? `by ${fav.author}` : '';
-  const g = GENRES.find((x) => x.id === fav.genre);
-  $('.fav-genre', sec).textContent = g ? g.name : '';
+  const favGenre = GENRES.find((x) => x.favourite);
+  $('.fav-genre', sec).textContent = favGenre ? favGenre.name : '';
+  // the favourite book may sit outside the favourite genre — word the line to fit
+  const line = $('.fav-genre-line', sec);
+  if (line && favGenre && favGenre.id !== fav.genre) {
+    line.firstChild.textContent = 'My favourite genre, though? ';
+    line.lastChild.textContent = '.';
+  }
   const note = $('.fav-note', sec);
   note.textContent = fav.note || 'Divyansh’s note on his favourite book is coming soon. (He’s choosing his words carefully.)';
   note.classList.toggle('placeholder', !fav.note);
