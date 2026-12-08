@@ -8,6 +8,7 @@ const BW = 0.62, BH = 0.95, BD = 0.12;      // paperback size
 const HALF = 2.0, CEIL = 3.7, EYE = 1.55;   // corridor
 const SPACING = 2.35, SIGN_GAP = 2.4, VIEW = 2.35;
 const START_Z = 4.2;
+const SIGN_Y = 2.32, SIGN_SCALE = 1.25; // genre boards hang low enough to sit in view
 
 const smooth = (x) => x * x * (3 - 2 * x);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -282,12 +283,14 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     const plaque = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.43, 0.04), [darkMat, darkMat, darkMat, darkMat,
       new THREE.MeshBasicMaterial({ map: T.signTexture(g.name, g.favourite) }), darkMat]);
     grp.add(plaque);
-    [-0.7, 0.7].forEach((x) => { const c = new THREE.Mesh(box, chainMat); c.scale.set(0.012, 0.8, 0.012); c.position.set(x, 0.6, 0); grp.add(c); });
+    const chainLen = (CEIL - SIGN_Y) / SIGN_SCALE; // chains reach up to the ceiling
+    [-0.7, 0.7].forEach((x) => { const c = new THREE.Mesh(box, chainMat); c.scale.set(0.012, chainLen, 0.012); c.position.set(x, 0.2 + chainLen / 2, 0); grp.add(c); });
     if (g.favourite) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: '#ffbe5c', transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
       s.scale.set(3.4, 1.4, 1); s.position.z = -0.05; grp.add(s); grp.userData.glow = s;
     }
-    grp.position.set(0, 2.95, 0);
+    grp.position.set(0, SIGN_Y, 0);
+    grp.scale.setScalar(SIGN_SCALE);
     scene.add(grp);
     signs.set(g.id, { group: grp, visible: true });
   });
@@ -363,7 +366,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
       const z = signZ.get(id);
       if (z !== undefined) {
         sg.group.visible = true;
-        if (!sg.visible || !dur) { sg.group.position.z = z; if (dur) { sg.group.position.y = 4.5; gsap.to(sg.group.position, { y: 2.95, duration: 1, ease: 'bounce.out', delay: 0.2 }); } }
+        if (!sg.visible || !dur) { sg.group.position.z = z; if (dur) { sg.group.position.y = 4.5; gsap.to(sg.group.position, { y: SIGN_Y, duration: 1, ease: 'bounce.out', delay: 0.2 }); } }
         else gsap.to(sg.group.position, { z, duration: dur, ease: 'power3.inOut' });
         sg.visible = true;
       } else if (sg.visible) {
@@ -501,7 +504,15 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
         if (o.book.favourite) o.halo.material.opacity = 0.4 + Math.sin(time * 1.5) * 0.1;
         o.pool.position.y = -o.group.position.y / o.group.scale.y + 0.015;
       });
-      signs.forEach((sg) => { if (sg.group.userData.glow) sg.group.userData.glow.material.opacity = 0.45 + Math.sin(time * 1.4) * 0.12; });
+      signs.forEach((sg) => {
+        if (sg.group.userData.glow) sg.group.userData.glow.material.opacity = 0.45 + Math.sin(time * 1.4) * 0.12;
+        // as you walk up to a board it swings a little and grows, so the new genre catches the eye
+        const d = camera.position.z - sg.group.position.z;
+        const near = Math.exp(-(((d - 3) / 2.2) ** 2));
+        sg.group.rotation.x = Math.sin(time * 1.7) * 0.05 * near;
+        sg.group.rotation.z = Math.sin(time * 1.3 + 1) * 0.025 * near;
+        sg.group.scale.setScalar(SIGN_SCALE * (1 + 0.12 * near));
+      });
 
       const k = keys[Math.min(keys.length - 1, Math.max(0, idx))];
       const near = k && k.book ? k.book : (keys[1] && keys[1].book) || null;
