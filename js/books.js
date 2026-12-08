@@ -319,6 +319,15 @@ export const BOOKS = [
     spoilerFreeInsight: '',
     coverImage: 'covers/a-beautiful-mind.jpg',
   },
+  {
+    title: 'Tuesdays with Morrie',
+    author: 'Mitch Albom',
+    status: 'to-read',
+    genre: 'poetry',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/tuesdays-with-morrie.jpg',
+  },
 ];
 
 // Give every book a stable id + index (don't edit below).
