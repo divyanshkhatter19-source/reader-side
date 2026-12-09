@@ -92,6 +92,15 @@ export const BOOKS = [
     spoilerFreeInsight: '',
     coverImage: 'covers/and-the-mountains-echoed.jpg',
   },
+  {
+    title: 'Norwegian Wood',
+    author: 'Haruki Murakami',
+    status: 'to-read',
+    genre: 'literary',
+    note: '',
+    spoilerFreeInsight: '',
+    coverImage: 'covers/norwegian-wood.jpg',
+  },
 
   // ── Mystery & Thriller ★ favourite genre ─────────────────────
   {
