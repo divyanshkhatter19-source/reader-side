@@ -117,6 +117,17 @@ async function tryNetlify(data) {
   } catch { return false; }
 }
 
+async function tryApi(data) {
+  try {
+    const res = await fetch('/api/suggest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    return res.ok;
+  } catch { return false; }
+}
+
 async function tryFormspree(data) {
   if (!CONFIG.formspreeId) return false;
   try {
@@ -150,6 +161,7 @@ export function initSuggest() {
     btn.disabled = true; btn.classList.add('loading');
     const mode = CONFIG.formMode;
     let saved = false;
+    if (mode === 'api') saved = await tryApi(data);
     if (mode === 'auto' || mode === 'netlify') saved = await tryNetlify(data);
     if (!saved && (mode === 'auto' || mode === 'formspree')) saved = await tryFormspree(data);
     btn.disabled = false; btn.classList.remove('loading');

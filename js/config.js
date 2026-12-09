@@ -9,13 +9,15 @@ export const CONFIG = {
   name: 'Divyansh',
 
   // Where "Suggest me a book" submissions go:
+  //   'api'       → the site's own /api/suggest (Vercel); read them at /admin.
+  //                 No monthly limit. Falls back to Instagram DM if it fails.
   //   'auto'      → tries Netlify Forms; if that isn't available
   //                 (e.g. on GitHub Pages) it falls back to Formspree
   //                 (if formspreeId is set) and then to Instagram DM.
   //   'netlify'   → Netlify Forms only (host on Netlify)
   //   'formspree' → Formspree only (set formspreeId below)
   //   'dm'        → no storage: copy the suggestion & open your DMs
-  formMode: 'formspree',
+  formMode: 'api',
 
   // Optional: your Formspree form id, e.g. 'xyzabcd' from
   // https://formspree.io/f/xyzabcd — works on GitHub Pages.
