@@ -33,7 +33,7 @@ function canWebGL() {
 
 // ── toolbar ──────────────────────────────────────────────────
 function counts() {
-  const c = { all: BOOKS.length, read: 0, reading: 0, 'to-read': 0 };
+  const c = { all: BOOKS.length, read: 0, 'to-read': 0 };
   BOOKS.forEach((b) => (c[b.status] = (c[b.status] || 0) + 1));
   return c;
 }
@@ -57,7 +57,7 @@ function applyFilter({ jump = true } = {}) {
   $$('.empty-shelf').forEach((e) => (e.hidden = shown > 0));
   const label = [
     state.genre ? GENRES.find((g) => g.id === state.genre).name : 'Every genre',
-    state.status === 'all' ? 'all books' : { read: 'read', reading: 'currently reading', 'to-read': 'to read' }[state.status],
+    state.status === 'all' ? 'all books' : { read: 'read', 'to-read': 'to read' }[state.status],
   ].join(' · ');
   $$('.filter-label').forEach((e) => (e.textContent = `${label} · ${shown} book${shown === 1 ? '' : 's'}`));
   if (world) world.setFilter(match);

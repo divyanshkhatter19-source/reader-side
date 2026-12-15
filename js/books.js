@@ -8,10 +8,9 @@
 //  Fields
 //    title              (required)
 //    author             (optional — leave '' if unsure)
-//    status             'read' | 'reading' | 'to-read'
+//    status             'read' | 'to-read'
 //    genre              one of the genre ids in GENRES below
 //    note               your personal note ('' shows "note coming soon")
-//    spoilerFreeInsight only shown for books you're 'reading'
 //    coverImage         optional path, e.g. 'covers/kite-runner.jpg'
 //                       (drop the image into the /covers folder)
 //    favourite          true for your favourite book (only one)
@@ -35,7 +34,6 @@ export const BOOKS = [
     genre: 'literary',
     favourite: true,
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/a-thousand-splendid-suns.jpg',
   },
   {
@@ -44,17 +42,7 @@ export const BOOKS = [
     status: 'read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-kite-runner.jpg',
-  },
-  {
-    title: 'As Long as the Lemon Trees Grow',
-    author: 'Zoulfa Katouh',
-    status: 'reading',
-    genre: 'literary',
-    note: '',
-    spoilerFreeInsight: '',
-    coverImage: 'covers/as-long-as-the-lemon-trees-grow.jpg',
   },
   {
     title: 'The Stationery Shop of Tehran',
@@ -62,7 +50,6 @@ export const BOOKS = [
     status: 'to-read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-stationery-shop-of-tehran.jpg',
   },
   {
@@ -71,7 +58,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/a-little-life.jpg',
   },
   {
@@ -80,7 +66,6 @@ export const BOOKS = [
     status: 'to-read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/a-man-called-ove.jpg',
   },
   {
@@ -89,7 +74,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/and-the-mountains-echoed.jpg',
   },
   {
@@ -98,7 +82,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'literary',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/norwegian-wood.jpg',
   },
 
@@ -109,7 +92,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/a-good-girl-s-guide-to-murder.jpg',
   },
   {
@@ -118,7 +100,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/never-lie.jpg',
   },
   {
@@ -127,7 +108,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-silent-patient.jpg',
   },
   {
@@ -136,7 +116,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/verity.jpg',
   },
   {
@@ -145,7 +124,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-boyfriend.jpg',
   },
   {
@@ -154,7 +132,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'mystery',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-witness.jpg',
   },
 
@@ -165,7 +142,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/it-happened-one-summer.jpg',
   },
   {
@@ -174,7 +150,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-fine-print.jpg',
   },
   {
@@ -183,7 +158,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/things-we-never-got-over.jpg',
   },
   {
@@ -192,7 +166,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/it-ends-with-us.jpg',
   },
   {
@@ -201,7 +174,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/it-starts-with-us.jpg',
   },
   {
@@ -210,7 +182,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/too-good-to-be-true.jpg',
   },
   {
@@ -220,7 +191,6 @@ export const BOOKS = [
     genre: 'romance',
     tag: 'dark romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/king-of-wrath.jpg',
   },
   {
@@ -229,7 +199,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'romance',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-notebook.jpg',
   },
 
@@ -240,7 +209,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'fantasy',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/harry-potter-the-series.jpg',
   },
 
@@ -251,7 +219,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'classics',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/the-time-machine.jpg',
   },
   {
@@ -260,7 +227,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'classics',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/white-nights.jpg',
   },
   {
@@ -269,7 +235,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'classics',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/pride-and-prejudice.jpg',
   },
 
@@ -280,7 +245,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/warmth.jpg',
   },
   {
@@ -289,7 +253,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/i-don-t-love-you-anymore.jpg',
   },
   {
@@ -298,7 +261,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/asmara-s-summer.jpg',
   },
   {
@@ -307,7 +269,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/shifting-clouds.jpg',
   },
   {
@@ -316,7 +277,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/from-where-i-see.jpg',
   },
   {
@@ -325,7 +285,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/a-beautiful-mind.jpg',
   },
   {
@@ -334,7 +293,6 @@ export const BOOKS = [
     status: 'read',
     genre: 'poetry',
     note: '',
-    spoilerFreeInsight: '',
     coverImage: 'covers/tuesdays-with-morrie.jpg',
   },
 ];

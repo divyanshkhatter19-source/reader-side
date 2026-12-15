@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Reader Side of Divyansh</title>
-  <meta name="description" content="Walk through Divyansh's personal library: the books he's read, is reading and wants to read. Tap a book, rant about it, or suggest the next one.">
+  <meta name="description" content="Walk through Divyansh's personal library: the books he's read and wants to read. Tap a book, rant about it, or suggest the next one.">
   <meta name="theme-color" content="#f6efe3">
   <meta name="color-scheme" content="dark">
 
@@ -52,7 +52,6 @@
       </button>
       <span class="tb-sep" aria-hidden="true"></span>
       <button class="tb-chip" data-status="read" type="button">Read <span class="n"></span></button>
-      <button class="tb-chip" data-status="reading" type="button"><i class="dot-live" aria-hidden="true"></i>Reading <span class="n"></span></button>
       <button class="tb-chip" data-status="to-read" type="button">To Read <span class="n"></span></button>
       <span class="tb-sep" aria-hidden="true"></span>
       <a class="tb-chip tb-link" href="#suggest" data-goto="#suggest">Suggest</a>
@@ -64,7 +63,7 @@
     <!-- ─────────── 1. Hero ─────────── -->
     <section id="hero" class="story">
       <div class="pin">
-        <p class="kicker hero-fade">A personal library <span aria-hidden="true">·</span> <span data-count>33</span> books &amp; counting</p>
+        <p class="kicker hero-fade">A personal library <span aria-hidden="true">·</span> <span data-count>32</span> books &amp; counting</p>
         <h1 class="hero-title">The Reader Side of <em>Divyansh</em></h1>
         <p class="scroll-hint hero-fade"><span>Scroll to turn the page</span><i aria-hidden="true"></i></p>
       </div>
@@ -151,7 +150,7 @@
         <form id="suggest-form" name="suggest" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="on">
           <input type="hidden" name="form-name" value="suggest">
           <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="slip-head"><span>Library request slip</span><span>No. <span data-count>33</span>+1</span></div>
+          <div class="slip-head"><span>Library request slip</span><span>No. <span data-count>32</span>+1</span></div>
           <label class="field">
             <span>Your name or Instagram handle</span>
             <input name="from" required maxlength="80" placeholder="@bookworm" autocomplete="nickname">
@@ -197,7 +196,7 @@
         <button type="button" class="prompt" data-dm="Hey Divyansh! Unpopular opinion: this book is overrated: ">An overrated book</button>
         <button type="button" class="prompt" data-dm="Hey Divyansh! I saw this plot twist coming from page 10: ">A twist I saw coming</button>
         <button type="button" class="prompt" data-dm="Hey Divyansh! This character lives in my head rent-free: ">A character I can't stop thinking about</button>
-        <button type="button" class="prompt" data-dm="Hey Divyansh! Let's talk books. Currently reading: ">Just talk books</button>
+        <button type="button" class="prompt" data-dm="Hey Divyansh! Let's talk books. ">Just talk books</button>
       </div>
       <div class="rant-cta reveal">
         <button type="button" class="btn btn-primary btn-big" data-dm="Hey Divyansh! I came from your library site and I need to talk about a book 📚">Message me on Instagram</button>
@@ -263,16 +262,6 @@
             <div class="card-note">
               <span class="label">Divyansh's note</span>
               <p></p>
-            </div>
-            <div class="insight" hidden>
-              <button type="button" class="insight-btn">
-                <span class="seal" aria-hidden="true">✦</span>
-                <span>Give me a spoiler-free insight</span>
-              </button>
-              <div class="insight-panel" aria-live="polite">
-                <span class="label">Spoiler-free, promise</span>
-                <p class="insight-text"></p>
-              </div>
             </div>
             <button type="button" class="btn btn-primary card-talk">Talk to me about this book</button>
             <p class="card-small">Opens my Instagram DMs with a message about this book ready to go.</p>

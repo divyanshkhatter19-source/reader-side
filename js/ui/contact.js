@@ -84,7 +84,6 @@ export function closeDmSheet() {
 // needs to know, so the visitor never has to type it out.
 const SHELF = {
   read: 'you’ve read it',
-  reading: 'you’re reading it right now',
   'to-read': 'it’s on your To Read pile (the one sitting in your wardrobe 👀)',
 };
 export function talkMessage(book) {

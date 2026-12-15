@@ -2,7 +2,7 @@ import { GENRES } from '../books.js';
 import { coverURL } from '../covers.js';
 import { dmWith, talkMessage } from './contact.js';
 
-const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read · sitting in my wardrobe' };
+const STATUS_LABEL = { read: 'Read', 'to-read': 'To read · sitting in my wardrobe' };
 const genreName = (id) => (GENRES.find((g) => g.id === id) || {}).name || id;
 const isFavGenre = (id) => !!(GENRES.find((g) => g.id === id) || {}).favourite;
 
@@ -43,16 +43,6 @@ function askGyro() {
   } else addEventListener('deviceorientation', onOrient);
 }
 
-function splitWords(el, text) {
-  el.textContent = '';
-  text.split(/\s+/).forEach((w, i) => {
-    const s = document.createElement('span');
-    s.className = 'w'; s.style.setProperty('--i', i);
-    s.textContent = w + ' ';
-    el.appendChild(s);
-  });
-}
-
 export function initCard() {
   layer = document.getElementById('card-layer');
   card = layer.querySelector('.card');
@@ -70,16 +60,6 @@ export function initCard() {
   layer.querySelector('.card-cover').addEventListener('pointerup', () => { if (!gyroOn) setTiltTarget(0, 0); });
 
   layer.querySelector('.card-talk').addEventListener('click', () => current && dmWith(talkMessage(current)));
-  layer.querySelector('.insight-btn').addEventListener('click', revealInsight);
-}
-
-function revealInsight() {
-  const box = layer.querySelector('.insight');
-  if (box.classList.contains('open')) return;
-  const text = current.spoilerFreeInsight ||
-    'Divyansh is still mid-book and hasn’t written this one yet. Check back soon (or DM him to hurry up).';
-  splitWords(box.querySelector('.insight-text'), text);
-  box.classList.add('open');
 }
 
 export function openCard(book, { onClose } = {}) {
@@ -111,11 +91,6 @@ export function openCard(book, { onClose } = {}) {
   const note = layer.querySelector('.card-note p');
   note.textContent = book.note || 'Divyansh hasn’t written his note for this one yet. Ask him about it!';
   note.classList.toggle('placeholder', !book.note);
-
-  const ins = layer.querySelector('.insight');
-  ins.hidden = book.status !== 'reading';
-  ins.classList.remove('open');
-  ins.querySelector('.insight-text').textContent = '';
 
   layer.querySelector('.card-catalog').textContent =
     `No. ${String(book.index + 1).padStart(3, '0')} · ${book.genre.toUpperCase()}`;

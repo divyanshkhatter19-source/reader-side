@@ -183,11 +183,10 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const pagesTex = T.pagesTexture();
   const pagesMat = new THREE.MeshStandardMaterial({ map: pagesTex, roughness: 0.9 });
   const bookGeo = new THREE.BoxGeometry(BW, BH, BD);
-  const ribbonMat = new THREE.MeshBasicMaterial({ color: '#b3242b', side: THREE.DoubleSide });
   // 3D "reading status" plaques (one shared texture per status)
   const brassMat = new THREE.MeshStandardMaterial({ color: '#a8783c', metalness: 0.7, roughness: 0.35 });
   const statusMats = {};
-  ['read', 'reading', 'to-read'].forEach((s) => {
+  ['read', 'to-read'].forEach((s) => {
     const t = T.statusTexture(s); t.anisotropy = maxAniso;
     statusMats[s] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); // crisp, exact colours
   });
@@ -236,12 +235,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     mesh.userData.bookIndex = book.index;
     const pivot = new THREE.Group(); pivot.add(mesh);
     const group = new THREE.Group(); group.add(pivot);
-
-    if (book.status === 'reading') {
-      const rib = new THREE.Mesh(new THREE.PlaneGeometry(0.045, 0.3), ribbonMat);
-      rib.position.set(0.14, -BH / 2 - 0.13, -0.02);
-      mesh.add(rib); mesh.userData.ribbon = rib;
-    }
 
     const sm = statusMats[book.status] || statusMats.read;
     const tag = new THREE.Mesh(tagGeo, [brassMat, brassMat, brassMat, brassMat, sm, brassMat]);
@@ -500,7 +493,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
         // the plaque floats just above, swaying a little when the book is spun
         o.tag.position.y = TAG_Y + o.pivot.position.y * 0.8 + Math.sin(time * 1.1 + o.phase + 1) * 0.012;
         o.tag.rotation.set(0.16 + o.rx * 0.25, Math.sin(o.ry) * 0.25 + o.hover * 0.06, o.rz * 0.4);
-        if (o.mesh.userData.ribbon) o.mesh.userData.ribbon.rotation.x = Math.sin(time * 1.6 + o.phase) * 0.2;
         if (o.book.favourite) o.halo.material.opacity = 0.4 + Math.sin(time * 1.5) * 0.1;
         o.pool.position.y = -o.group.position.y / o.group.scale.y + 0.015;
       });

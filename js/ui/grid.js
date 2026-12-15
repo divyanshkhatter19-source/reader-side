@@ -3,7 +3,7 @@
 import { BOOKS } from '../books.js';
 import { coverURL, paletteFor, loadCover, spineTone } from '../covers.js';
 
-const STATUS_LABEL = { read: 'Read', reading: 'Currently reading', 'to-read': 'To read' };
+const STATUS_LABEL = { read: 'Read', 'to-read': 'To read' };
 const plaque = (s) => `
   <span class="g-plaque s-${s}" aria-hidden="true">
     <span class="gp-k">Reading status</span>
@@ -43,7 +43,6 @@ export function buildGrid(container, onOpen) {
         <span class="b-spine"></span>
         <span class="b-pages"></span>
         ${book.favourite ? '<span class="b-fav">★</span>' : ''}
-        ${book.status === 'reading' ? '<span class="b-ribbon"></span>' : ''}
       </span>
       <span class="g-title">${book.title}</span>`;
     el.addEventListener('click', () => {

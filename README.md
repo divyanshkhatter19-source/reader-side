@@ -20,10 +20,9 @@ Each book is one block:
 {
   title: 'The Kite Runner',
   author: 'Khaled Hosseini',     // '' if unsure
-  status: 'read',                // 'read' | 'reading' | 'to-read'
+  status: 'read',                // 'read' | 'to-read'
   genre: 'literary',             // literary | mystery | romance | fantasy | classics | poetry
   note: '',                      // ← paste your note here
-  spoilerFreeInsight: '',        // shown on 'reading' books
   coverImage: '',                // e.g. 'covers/kite-runner.jpg'
 },
 ```
@@ -57,7 +56,7 @@ Each book is one block:
 | `js/world/hero.js` | Particle text (custom shader) |
 | `js/world/liquid.js` | Displacement shader for the welcome text |
 | `js/world/library.js` | The aisle, books, spin physics, camera path |
-| `js/ui/card.js` | Tilt card (pointer + gyroscope), insight reveal |
+| `js/ui/card.js` | Tilt card (pointer + gyroscope) |
 | `js/ui/contact.js` | Clipboard → DM, form submission |
 | `js/covers.js` | Procedural covers |
 

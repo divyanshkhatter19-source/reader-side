@@ -100,7 +100,6 @@ export function signTexture(name, fav) {
 // Brass "reading status" plaque that floats above each book.
 export const STATUS_TEXT = {
   read: { main: 'READ', sub: '', color: '#3a2a20', dot: '#b9822f' },
-  reading: { main: 'CURRENTLY READING', sub: '', color: '#a8513f', dot: '#c4553f' },
   'to-read': { main: 'TO READ', sub: '(sitting in my wardrobe)', color: '#34506e', dot: '#5b86a8' },
 };
 export function statusTexture(status) {
