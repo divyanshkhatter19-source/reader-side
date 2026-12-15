@@ -63,7 +63,7 @@ export const BOOKS = [
   {
     title: 'A Man Called Ove',
     author: 'Fredrik Backman',
-    status: 'to-read',
+    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/a-man-called-ove.jpg',
