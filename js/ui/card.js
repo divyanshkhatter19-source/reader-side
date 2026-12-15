@@ -2,7 +2,6 @@ import { GENRES } from '../books.js';
 import { coverURL } from '../covers.js';
 import { dmWith, talkMessage } from './contact.js';
 
-const STATUS_LABEL = { read: 'Read', 'to-read': 'To read · sitting in my wardrobe' };
 const genreName = (id) => (GENRES.find((g) => g.id === id) || {}).name || id;
 const isFavGenre = (id) => !!(GENRES.find((g) => g.id === id) || {}).favourite;
 
@@ -78,13 +77,10 @@ export function openCard(book, { onClose } = {}) {
   au.textContent = book.author ? `by ${book.author}` : '';
   au.hidden = !book.author;
 
-  const st = layer.querySelector('.card-status');
-  st.textContent = STATUS_LABEL[book.status] || book.status;
-  st.dataset.status = book.status;
   const gn = layer.querySelector('.card-genre');
   gn.textContent = genreName(book.genre) + (book.tag ? ` · ${book.tag}` : '');
   gn.classList.toggle('fav', isFavGenre(book.genre));
-  layer.querySelector('.card-fav').hidden = !book.favourite;
+  layer.querySelector('.card-tags').hidden = !book.favourite;
   card.classList.toggle('is-fav', !!book.favourite);
   card.dataset.genre = book.genre;
 

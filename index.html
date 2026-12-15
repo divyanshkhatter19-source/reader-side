@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The Reader Side of Divyansh</title>
-  <meta name="description" content="Walk through Divyansh's personal library: the books he's read and wants to read. Tap a book, rant about it, or suggest the next one.">
+  <meta name="description" content="Walk through Divyansh's personal library: the books on his shelves. Tap a book, rant about it, or suggest the next one.">
   <meta name="theme-color" content="#f6efe3">
   <meta name="color-scheme" content="dark">
 
@@ -45,14 +45,11 @@
   <!-- ─────────── Sticky toolbar ─────────── -->
   <header id="toolbar" aria-label="Library toolbar">
     <nav class="tb-scroll">
-      <button class="tb-chip" data-status="all" type="button">All Books <span class="n"></span></button>
+      <button class="tb-chip" id="tb-all" type="button">All Books <span class="n"></span></button>
       <button class="tb-chip tb-genres" id="tb-genres" type="button" aria-haspopup="dialog" aria-expanded="false">
         <span class="tb-label">Genres</span>
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       </button>
-      <span class="tb-sep" aria-hidden="true"></span>
-      <button class="tb-chip" data-status="read" type="button">Read <span class="n"></span></button>
-      <button class="tb-chip" data-status="to-read" type="button">To Read <span class="n"></span></button>
       <span class="tb-sep" aria-hidden="true"></span>
       <a class="tb-chip tb-link" href="#suggest" data-goto="#suggest">Suggest</a>
       <a class="tb-chip tb-link" href="#rant" data-goto="#rant">Talk</a>
@@ -63,7 +60,7 @@
     <!-- ─────────── 1. Hero ─────────── -->
     <section id="hero" class="story">
       <div class="pin">
-        <p class="kicker hero-fade">A personal library <span aria-hidden="true">·</span> <span data-count>32</span> books &amp; counting</p>
+        <p class="kicker hero-fade">A personal library <span aria-hidden="true">·</span> <span data-count>31</span> books &amp; counting</p>
         <h1 class="hero-title">The Reader Side of <em>Divyansh</em></h1>
         <p class="scroll-hint hero-fade"><span>Scroll to turn the page</span><i aria-hidden="true"></i></p>
       </div>
@@ -150,7 +147,7 @@
         <form id="suggest-form" name="suggest" method="POST" data-netlify="true" netlify-honeypot="bot-field" autocomplete="on">
           <input type="hidden" name="form-name" value="suggest">
           <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="slip-head"><span>Library request slip</span><span>No. <span data-count>32</span>+1</span></div>
+          <div class="slip-head"><span>Library request slip</span><span>No. <span data-count>31</span>+1</span></div>
           <label class="field">
             <span>Your name or Instagram handle</span>
             <input name="from" required maxlength="80" placeholder="@bookworm" autocomplete="nickname">
@@ -253,7 +250,6 @@
           <div class="card-body">
             <p class="card-catalog"></p>
             <div class="card-tags">
-              <span class="card-status"></span>
               <span class="card-fav">★ Favourite</span>
             </div>
             <h3 class="card-title"></h3>

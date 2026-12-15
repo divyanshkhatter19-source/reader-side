@@ -97,46 +97,6 @@ export function signTexture(name, fav) {
   const t = tex(c); t.anisotropy = 4; return t;
 }
 
-// Brass "reading status" plaque that floats above each book.
-export const STATUS_TEXT = {
-  read: { main: 'READ', sub: '', color: '#3a2a20', dot: '#b9822f' },
-  'to-read': { main: 'TO READ', sub: '(sitting in my wardrobe)', color: '#34506e', dot: '#5b86a8' },
-};
-export function statusTexture(status) {
-  const s = STATUS_TEXT[status] || STATUS_TEXT.read;
-  const [c, g] = mk(768, 256);
-  const lg = g.createLinearGradient(0, 0, 0, 256);
-  lg.addColorStop(0, '#fffaf1'); lg.addColorStop(1, '#f1e5d0');
-  g.fillStyle = lg; g.fillRect(0, 0, 768, 256);
-  g.strokeStyle = '#c39a63'; g.lineWidth = 8; g.strokeRect(6, 6, 756, 244);
-  g.lineWidth = 2; g.strokeStyle = 'rgba(195,154,99,.55)'; g.strokeRect(20, 20, 728, 216);
-  [[34, 34], [734, 34], [34, 222], [734, 222]].forEach(([x, y]) => { // rivets
-    g.fillStyle = '#c39a63'; g.beginPath(); g.arc(x, y, 6, 0, Math.PI * 2); g.fill();
-  });
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#9a7a52';
-  g.font = '26px "Courier Prime", monospace';
-  g.letterSpacing = '8px';
-  g.fillText('READING STATUS', 384, s.sub ? 58 : 66);
-  g.letterSpacing = '0px';
-  let size = s.sub ? 82 : 92;
-  g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`;
-  while (g.measureText(s.main).width > 620 && size > 40) { size -= 2; g.font = `600 ${size}px "Cormorant Garamond", Georgia, serif`; }
-  const mainY = s.sub ? 120 : 150;
-  g.shadowColor = 'rgba(0,0,0,0)'; g.shadowBlur = 0;
-  g.fillStyle = s.color;
-  g.fillText(s.main, 384 + 16, mainY);
-  g.shadowBlur = 0;
-  const w = g.measureText(s.main).width;
-  g.fillStyle = s.dot; g.beginPath(); g.arc(384 + 16 - w / 2 - 28, mainY - 4, 10, 0, Math.PI * 2); g.fill();
-  if (s.sub) {
-    g.fillStyle = '#4f6f93';
-    g.font = 'italic 600 46px "Cormorant Garamond", Georgia, serif';
-    g.fillText(s.sub, 384, 190);
-  }
-  const t = tex(c); t.anisotropy = 4; return t;
-}
-
 export function endWindowTexture() {
   const [c, g] = mk(512, 512);
   g.fillStyle = '#e3d1b4'; g.fillRect(0, 0, 512, 512);

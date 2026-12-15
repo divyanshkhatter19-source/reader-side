@@ -20,7 +20,6 @@ Each book is one block:
 {
   title: 'The Kite Runner',
   author: 'Khaled Hosseini',     // '' if unsure
-  status: 'read',                // 'read' | 'to-read'
   genre: 'literary',             // literary | mystery | romance | fantasy | classics | poetry
   note: '',                      // ← paste your note here
   coverImage: '',                // e.g. 'covers/kite-runner.jpg'

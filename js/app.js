@@ -10,8 +10,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 
 // ── filter state ─────────────────────────────────────────────
-const state = { status: 'all', genre: null };
-const match = (b) => (state.status === 'all' || b.status === state.status) && (!state.genre || b.genre === state.genre);
+const state = { genre: null };
+const match = (b) => !state.genre || b.genre === state.genre;
 let world = null;
 let mode = '2d';
 
@@ -32,18 +32,10 @@ function canWebGL() {
 }
 
 // ── toolbar ──────────────────────────────────────────────────
-function counts() {
-  const c = { all: BOOKS.length, read: 0, 'to-read': 0 };
-  BOOKS.forEach((b) => (c[b.status] = (c[b.status] || 0) + 1));
-  return c;
-}
-
 function renderToolbar() {
-  $$('.tb-chip[data-status]').forEach((b) => {
-    const on = b.dataset.status === state.status && (b.dataset.status !== 'all' || !state.genre);
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on);
-  });
+  const all = $('#tb-all');
+  all.classList.toggle('active', !state.genre);
+  all.setAttribute('aria-pressed', !state.genre);
   const gb = $('#tb-genres');
   const g = GENRES.find((x) => x.id === state.genre);
   gb.classList.toggle('active', !!g);
@@ -55,10 +47,7 @@ function applyFilter({ jump = true } = {}) {
   renderToolbar();
   const shown = filterGrid(match);
   $$('.empty-shelf').forEach((e) => (e.hidden = shown > 0));
-  const label = [
-    state.genre ? GENRES.find((g) => g.id === state.genre).name : 'Every genre',
-    state.status === 'all' ? 'all books' : { read: 'read', 'to-read': 'to read' }[state.status],
-  ].join(' · ');
+  const label = state.genre ? GENRES.find((g) => g.id === state.genre).name : 'Every genre';
   $$('.filter-label').forEach((e) => (e.textContent = `${label} · ${shown} book${shown === 1 ? '' : 's'}`));
   if (world) world.setFilter(match);
   if (jump && !root.classList.contains('overlay-open')) jumpToLibrary();
@@ -73,20 +62,12 @@ function jumpToLibrary() {
 }
 
 function initToolbar() {
-  const c = counts();
-  $$('.tb-chip[data-status]').forEach((b) => {
-    const n = b.querySelector('.n'); if (n) n.textContent = c[b.dataset.status];
-    b.addEventListener('click', () => {
-      const s = b.dataset.status;
-      if (s === 'all') {
-        state.status = 'all'; state.genre = null;
-        applyFilter({ jump: mode !== '3d' });
-        if (mode === '3d') openOverlay();
-        return;
-      }
-      state.status = state.status === s ? 'all' : s;
-      applyFilter();
-    });
+  const all = $('#tb-all');
+  all.querySelector('.n').textContent = BOOKS.length;
+  all.addEventListener('click', () => {
+    state.genre = null;
+    applyFilter({ jump: mode !== '3d' });
+    if (mode === '3d') openOverlay();
   });
 
   // genre sheet

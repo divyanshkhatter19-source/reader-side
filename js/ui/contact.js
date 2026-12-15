@@ -82,14 +82,10 @@ export function closeDmSheet() {
 
 // The ready-made message for "Talk to me about this book": everything Divyansh
 // needs to know, so the visitor never has to type it out.
-const SHELF = {
-  read: 'you’ve read it',
-  'to-read': 'it’s on your To Read pile (the one sitting in your wardrobe 👀)',
-};
 export function talkMessage(book) {
   const by = book.author ? ` by ${book.author}` : '';
   const fav = book.favourite ? ' (your favourite book!)' : '';
-  return `Hey Divyansh! 👋 I found your library website and I want to talk about “${book.title}”${by}${fav}. I saw ${SHELF[book.status] || 'it on your shelf'}. 📖`;
+  return `Hey Divyansh! 👋 I found your library website and I want to talk about “${book.title}”${by}${fav}. I saw it on your shelf. 📖`;
 }
 
 // ── rant section ─────────────────────────────────────────────

@@ -183,15 +183,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   const pagesTex = T.pagesTexture();
   const pagesMat = new THREE.MeshStandardMaterial({ map: pagesTex, roughness: 0.9 });
   const bookGeo = new THREE.BoxGeometry(BW, BH, BD);
-  // 3D "reading status" plaques (one shared texture per status)
-  const brassMat = new THREE.MeshStandardMaterial({ color: '#a8783c', metalness: 0.7, roughness: 0.35 });
-  const statusMats = {};
-  ['read', 'to-read'].forEach((s) => {
-    const t = T.statusTexture(s); t.anisotropy = maxAniso;
-    statusMats[s] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); // crisp, exact colours
-  });
-  const TAG_W = 0.66, TAG_H = 0.22, TAG_Y = BH / 2 + 0.24;
-  const tagGeo = new THREE.BoxGeometry(TAG_W, TAG_H, 0.03);
   const objects = []; // { book, group, pivot, mesh, ... }
   const pickables = [];
 
@@ -236,13 +227,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     const pivot = new THREE.Group(); pivot.add(mesh);
     const group = new THREE.Group(); group.add(pivot);
 
-    const sm = statusMats[book.status] || statusMats.read;
-    const tag = new THREE.Mesh(tagGeo, [brassMat, brassMat, brassMat, brassMat, sm, brassMat]);
-    tag.position.y = TAG_Y;
-    tag.rotation.x = 0.16; // tilt down toward the reader's eye
-    tag.userData.bookIndex = book.index;
-    group.add(tag);
-
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
       map: glow, color: book.favourite ? '#ffc766' : p.accent, transparent: true,
       opacity: book.favourite ? 0.45 : 0.16, blending: THREE.AdditiveBlending, depthWrite: false,
@@ -260,9 +244,9 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
 
     if (book.favourite) group.scale.setScalar(1.3);
     scene.add(group);
-    pickables.push(mesh, tag);
+    pickables.push(mesh);
     objects.push({
-      book, group, pivot, mesh, halo, pool, coverMat, tag,
+      book, group, pivot, mesh, halo, pool, coverMat,
       rx: 0, ry: 0, rz: 0, wx: 0, wy: 0, wz: 0, py: 0, vy: 0,
       hover: 0, visible: true, slot: null, phase: Math.random() * 6.28,
     });
@@ -490,9 +474,6 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
         o.hover += (hv - o.hover) * 0.12;
         o.pivot.position.y = o.py + Math.sin(time * 0.9 + o.phase) * 0.035 + o.hover * 0.05;
         o.pivot.rotation.set(o.rx + Math.sin(time * 0.6 + o.phase) * 0.03, o.ry + o.hover * 0.12, o.rz);
-        // the plaque floats just above, swaying a little when the book is spun
-        o.tag.position.y = TAG_Y + o.pivot.position.y * 0.8 + Math.sin(time * 1.1 + o.phase + 1) * 0.012;
-        o.tag.rotation.set(0.16 + o.rx * 0.25, Math.sin(o.ry) * 0.25 + o.hover * 0.06, o.rz * 0.4);
         if (o.book.favourite) o.halo.material.opacity = 0.4 + Math.sin(time * 1.5) * 0.1;
         o.pool.position.y = -o.group.position.y / o.group.scale.y + 0.015;
       });

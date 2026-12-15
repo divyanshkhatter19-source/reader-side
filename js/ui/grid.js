@@ -3,13 +3,6 @@
 import { BOOKS } from '../books.js';
 import { coverURL, paletteFor, loadCover, spineTone } from '../covers.js';
 
-const STATUS_LABEL = { read: 'Read', 'to-read': 'To read' };
-const plaque = (s) => `
-  <span class="g-plaque s-${s}" aria-hidden="true">
-    <span class="gp-k">Reading status</span>
-    <span class="gp-main">${STATUS_LABEL[s]}</span>
-    ${s === 'to-read' ? '<span class="gp-sub">(sitting in my wardrobe)</span>' : ''}
-  </span>`;
 let items = [];
 
 export function buildGrid(container, onOpen) {
@@ -33,11 +26,10 @@ export function buildGrid(container, onOpen) {
     el.type = 'button';
     el.className = 'gbook' + (book.favourite ? ' is-fav' : '');
     el.dataset.index = book.index;
-    el.dataset.status = book.status;
     el.style.setProperty('--spine', p.bottom);
     el.style.setProperty('--accent', p.accent);
-    el.setAttribute('aria-label', `${book.title}${book.author ? ' by ' + book.author : ''}, ${STATUS_LABEL[book.status]}`);
-    el.innerHTML = `${plaque(book.status)}
+    el.setAttribute('aria-label', `${book.title}${book.author ? ' by ' + book.author : ''}`);
+    el.innerHTML = `
       <span class="b3d">
         <span class="b-front"><img alt="" loading="lazy" decoding="async"></span>
         <span class="b-spine"></span>

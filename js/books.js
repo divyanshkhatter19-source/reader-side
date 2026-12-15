@@ -8,7 +8,6 @@
 //  Fields
 //    title              (required)
 //    author             (optional — leave '' if unsure)
-//    status             'read' | 'to-read'
 //    genre              one of the genre ids in GENRES below
 //    note               your personal note ('' shows "note coming soon")
 //    coverImage         optional path, e.g. 'covers/kite-runner.jpg'
@@ -30,7 +29,6 @@ export const BOOKS = [
   {
     title: 'A Thousand Splendid Suns',
     author: 'Khaled Hosseini',
-    status: 'read',
     genre: 'literary',
     favourite: true,
     note: '',
@@ -39,23 +37,13 @@ export const BOOKS = [
   {
     title: 'The Kite Runner',
     author: 'Khaled Hosseini',
-    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/the-kite-runner.jpg',
   },
   {
-    title: 'The Stationery Shop of Tehran',
-    author: 'Marjan Kamali',
-    status: 'to-read',
-    genre: 'literary',
-    note: '',
-    coverImage: 'covers/the-stationery-shop-of-tehran.jpg',
-  },
-  {
     title: 'A Little Life',
     author: 'Hanya Yanagihara',
-    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/a-little-life.jpg',
@@ -63,7 +51,6 @@ export const BOOKS = [
   {
     title: 'A Man Called Ove',
     author: 'Fredrik Backman',
-    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/a-man-called-ove.jpg',
@@ -71,7 +58,6 @@ export const BOOKS = [
   {
     title: 'And the Mountains Echoed',
     author: 'Khaled Hosseini',
-    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/and-the-mountains-echoed.jpg',
@@ -79,7 +65,6 @@ export const BOOKS = [
   {
     title: 'Norwegian Wood',
     author: 'Haruki Murakami',
-    status: 'read',
     genre: 'literary',
     note: '',
     coverImage: 'covers/norwegian-wood.jpg',
@@ -89,7 +74,6 @@ export const BOOKS = [
   {
     title: "A Good Girl's Guide to Murder",
     author: 'Holly Jackson',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/a-good-girl-s-guide-to-murder.jpg',
@@ -97,7 +81,6 @@ export const BOOKS = [
   {
     title: 'Never Lie',
     author: 'Freida McFadden',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/never-lie.jpg',
@@ -105,7 +88,6 @@ export const BOOKS = [
   {
     title: 'The Silent Patient',
     author: 'Alex Michaelides',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/the-silent-patient.jpg',
@@ -113,7 +95,6 @@ export const BOOKS = [
   {
     title: 'Verity',
     author: 'Colleen Hoover',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/verity.jpg',
@@ -121,7 +102,6 @@ export const BOOKS = [
   {
     title: 'The Boyfriend',
     author: 'Freida McFadden',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/the-boyfriend.jpg',
@@ -129,7 +109,6 @@ export const BOOKS = [
   {
     title: 'The Witness',
     author: 'Nora Roberts',
-    status: 'read',
     genre: 'mystery',
     note: '',
     coverImage: 'covers/the-witness.jpg',
@@ -139,7 +118,6 @@ export const BOOKS = [
   {
     title: 'It Happened One Summer',
     author: 'Tessa Bailey',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/it-happened-one-summer.jpg',
@@ -147,7 +125,6 @@ export const BOOKS = [
   {
     title: 'The Fine Print',
     author: 'Lauren Asher',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/the-fine-print.jpg',
@@ -155,7 +132,6 @@ export const BOOKS = [
   {
     title: 'Things We Never Got Over',
     author: 'Lucy Score',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/things-we-never-got-over.jpg',
@@ -163,7 +139,6 @@ export const BOOKS = [
   {
     title: 'It Ends With Us',
     author: 'Colleen Hoover',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/it-ends-with-us.jpg',
@@ -171,7 +146,6 @@ export const BOOKS = [
   {
     title: 'It Starts With Us',
     author: 'Colleen Hoover',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/it-starts-with-us.jpg',
@@ -179,7 +153,6 @@ export const BOOKS = [
   {
     title: 'Too Good to Be True',
     author: 'Prajakta Koli',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/too-good-to-be-true.jpg',
@@ -187,7 +160,6 @@ export const BOOKS = [
   {
     title: 'King of Wrath',
     author: 'Ana Huang',
-    status: 'read',
     genre: 'romance',
     tag: 'dark romance',
     note: '',
@@ -196,7 +168,6 @@ export const BOOKS = [
   {
     title: 'The Notebook',
     author: 'Nicholas Sparks',
-    status: 'read',
     genre: 'romance',
     note: '',
     coverImage: 'covers/the-notebook.jpg',
@@ -206,7 +177,6 @@ export const BOOKS = [
   {
     title: 'Harry Potter (the series)',
     author: 'J.K. Rowling',
-    status: 'read',
     genre: 'fantasy',
     note: '',
     coverImage: 'covers/harry-potter-the-series.jpg',
@@ -216,7 +186,6 @@ export const BOOKS = [
   {
     title: 'The Time Machine',
     author: 'H.G. Wells',
-    status: 'read',
     genre: 'classics',
     note: '',
     coverImage: 'covers/the-time-machine.jpg',
@@ -224,7 +193,6 @@ export const BOOKS = [
   {
     title: 'White Nights',
     author: 'Fyodor Dostoevsky',
-    status: 'read',
     genre: 'classics',
     note: '',
     coverImage: 'covers/white-nights.jpg',
@@ -232,7 +200,6 @@ export const BOOKS = [
   {
     title: 'Pride and Prejudice',
     author: 'Jane Austen',
-    status: 'read',
     genre: 'classics',
     note: '',
     coverImage: 'covers/pride-and-prejudice.jpg',
@@ -242,7 +209,6 @@ export const BOOKS = [
   {
     title: 'Warmth',
     author: 'Rithvik Singh',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/warmth.jpg',
@@ -250,7 +216,6 @@ export const BOOKS = [
   {
     title: "I Don't Love You Anymore",
     author: 'Rithvik Singh',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/i-don-t-love-you-anymore.jpg',
@@ -258,7 +223,6 @@ export const BOOKS = [
   {
     title: "Asmara's Summer",
     author: 'Andaleeb Wajid',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/asmara-s-summer.jpg',
@@ -266,7 +230,6 @@ export const BOOKS = [
   {
     title: 'Shifting Clouds',
     author: 'Ashoke Mitra',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/shifting-clouds.jpg',
@@ -274,7 +237,6 @@ export const BOOKS = [
   {
     title: 'From Where I See',
     author: 'Ajay Yadav',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/from-where-i-see.jpg',
@@ -282,7 +244,6 @@ export const BOOKS = [
   {
     title: 'A Beautiful Mind',
     author: 'Sylvia Nasar',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/a-beautiful-mind.jpg',
@@ -290,7 +251,6 @@ export const BOOKS = [
   {
     title: 'Tuesdays with Morrie',
     author: 'Mitch Albom',
-    status: 'read',
     genre: 'poetry',
     note: '',
     coverImage: 'covers/tuesdays-with-morrie.jpg',
