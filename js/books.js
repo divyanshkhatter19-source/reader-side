@@ -68,7 +68,7 @@ export const BOOKS = [
   {
     title: 'A Little Life',
     author: 'Hanya Yanagihara',
-    status: 'to-read',
+    status: 'read',
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
@@ -86,7 +86,7 @@ export const BOOKS = [
   {
     title: 'And the Mountains Echoed',
     author: 'Khaled Hosseini',
-    status: 'to-read',
+    status: 'read',
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
@@ -95,7 +95,7 @@ export const BOOKS = [
   {
     title: 'Norwegian Wood',
     author: 'Haruki Murakami',
-    status: 'to-read',
+    status: 'read',
     genre: 'literary',
     note: '',
     spoilerFreeInsight: '',
@@ -207,7 +207,7 @@ export const BOOKS = [
   {
     title: 'Too Good to Be True',
     author: 'Prajakta Koli',
-    status: 'to-read',
+    status: 'read',
     genre: 'romance',
     note: '',
     spoilerFreeInsight: '',
@@ -257,7 +257,7 @@ export const BOOKS = [
   {
     title: 'White Nights',
     author: 'Fyodor Dostoevsky',
-    status: 'to-read',
+    status: 'read',
     genre: 'classics',
     note: '',
     spoilerFreeInsight: '',
@@ -331,7 +331,7 @@ export const BOOKS = [
   {
     title: 'Tuesdays with Morrie',
     author: 'Mitch Albom',
-    status: 'to-read',
+    status: 'read',
     genre: 'poetry',
     note: '',
     spoilerFreeInsight: '',
