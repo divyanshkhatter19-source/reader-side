@@ -45,7 +45,7 @@ function copyNow(text) {
 /**
  * Instagram never lets a website type into a DM (it ignores ?text=), so:
  * 1st tap copies the message and shows a sheet with the paste steps,
- * 2nd tap ("Open Instagram chat") opens the DM, a fresh tap so the app opens.
+ * 2nd tap ("Open my DM") opens the DM, a fresh tap so the app opens.
  */
 export function dmWith(message) {
   const copied = copyNow(message);
@@ -57,7 +57,7 @@ export function dmWith(message) {
     ? 'In the chat, <b>long-press the message box</b> → <b>Paste</b> → <b>Send</b>.'
     : 'On my profile click <b>Message</b>, then <b>paste</b> (⌘V / Ctrl V) and send.';
   const go = sheet.querySelector('.dm-go');
-  go.textContent = phone ? 'Open Instagram chat' : 'Open my Instagram';
+  go.textContent = 'Open my DM';
   go.onclick = () => {
     copyNow(message); // again, in case the clipboard was overwritten
     const url = igDmUrl();
