@@ -194,12 +194,6 @@ export const BOOKS = [
     coverImage: 'covers/i-don-t-love-you-anymore.jpg',
   },
   {
-    title: "Asmara's Summer",
-    author: 'Andaleeb Wajid',
-    genre: 'poetry',
-    coverImage: 'covers/asmara-s-summer.jpg',
-  },
-  {
     title: 'Shifting Clouds',
     author: 'Ashoke Mitra',
     genre: 'poetry',
