@@ -528,6 +528,10 @@ h2 em { color: var(--amber); }
 
 /* ── sections ────────────────────────────────────────────── */
 .section { position: relative; padding: 110px 16px; background: var(--ink); }
+/* back-to-back sections share one gap instead of stacking two */
+.section + .section { padding-top: 24px; }
+#suggest, #rant { scroll-margin-top: calc(var(--tb-h) + 22px); }
+@media (max-width: 759px) { .section { padding-bottom: 72px; } .section + .section { padding-top: 8px; } }
 .section-head { max-width: 1000px; margin: 0 auto 40px; }
 #favourite { background: linear-gradient(180deg, transparent 0, var(--ink) calc(var(--vh) * 40)); padding-top: calc(var(--vh) * 45); }
 .mode-2d #favourite { padding-top: 110px; background: var(--ink); }
