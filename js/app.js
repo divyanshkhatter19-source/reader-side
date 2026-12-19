@@ -150,9 +150,6 @@ function initFavourite() {
     line.firstChild.textContent = 'My favourite genre, though? ';
     line.lastChild.textContent = '.';
   }
-  const note = $('.fav-note', sec);
-  note.textContent = fav.note || 'Divyansh’s note on his favourite book is coming soon. (He’s choosing his words carefully.)';
-  note.classList.toggle('placeholder', !fav.note);
   $('.fav-talk', sec).addEventListener('click', () => dmWith(talkMessage(fav)));
   $('.fav-open', sec).addEventListener('click', () => openCard(fav));
   $('.fav-book', sec).addEventListener('click', () => openCard(fav));

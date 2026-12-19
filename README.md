@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000. Add `?2d` to the URL to preview the 2D fallback.
 
-## Edit books & notes: `js/books.js`
+## Edit books: `js/books.js`
 
 Each book is one block:
 
@@ -21,12 +21,10 @@ Each book is one block:
   title: 'The Kite Runner',
   author: 'Khaled Hosseini',     // '' if unsure
   genre: 'literary',             // literary | mystery | romance | fantasy | classics | poetry
-  note: '',                      // ← paste your note here
   coverImage: '',                // e.g. 'covers/kite-runner.jpg'
 },
 ```
 
-- **Notes:** paste text between the quotes. Empty notes show a polite "coming soon".
 - **Real covers:** drop an image into `/covers` and set `coverImage`. It replaces the generated cover everywhere, including in 3D.
 - **New genre:** add it to `GENRES` in the same file. Colours and cover ornaments live in `js/covers.js` (`GENRE_STYLE`).
 - **Favourite:** `favourite: true` on one book. The genre with `favourite: true` gets the gold treatment.

@@ -84,10 +84,6 @@ export function openCard(book, { onClose } = {}) {
   card.classList.toggle('is-fav', !!book.favourite);
   card.dataset.genre = book.genre;
 
-  const note = layer.querySelector('.card-note p');
-  note.textContent = book.note || 'Divyansh hasn’t written his note for this one yet. Ask him about it!';
-  note.classList.toggle('placeholder', !book.note);
-
   layer.querySelector('.card-catalog').textContent =
     `No. ${String(book.index + 1).padStart(3, '0')} · ${book.genre.toUpperCase()}`;
 
