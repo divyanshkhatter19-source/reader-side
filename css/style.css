@@ -273,7 +273,9 @@ h2 em { color: var(--amber); }
   grid-template-areas: "empty empty" "info scroll" "hint scroll";
   pointer-events: none !important; transition: opacity .5s ease;
 }
-#hud.at-end { opacity: 0; }
+/* at the end wall: the book info steps aside and the cue points on to what's next */
+.hud-left, .hud-hint { transition: opacity .5s ease; }
+#hud.at-end .hud-left, #hud.at-end .hud-hint { opacity: 0; }
 @media (min-width: 760px) { #hud { left: 24px; right: 24px; bottom: calc(20px + var(--safe-b)); } }
 #hud > * { pointer-events: none !important; }
 .hud-left { grid-area: info; display: flex; flex-direction: column; gap: 2px; text-shadow: 0 1px 12px rgba(255, 248, 236, .95), 0 0 2px rgba(255, 248, 236, .9); }
@@ -292,6 +294,16 @@ h2 em { color: var(--amber); }
   display: flex; align-items: center; gap: 9px;
   font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; color: var(--amber); text-align: right;
 }
+.hud-scroll { transition: background-color .5s ease, color .5s ease, border-color .5s ease, box-shadow .5s ease; }
+.hs-next { display: none; }
+#hud.at-end .hs-walk { display: none; }
+#hud.at-end .hs-next { display: inline; }
+#hud.at-end .hud-scroll {
+  background-color: #9a4434; color: #fff8ee; border-color: rgba(255, 255, 255, .18);
+  box-shadow: 0 10px 28px -10px rgba(168, 81, 63, .7), inset 0 1px 0 rgba(255, 255, 255, .22);
+  animation: cue-in .6s var(--ease) both;
+}
+@keyframes cue-in { from { opacity: 0; transform: translateY(8px); } }
 .hud-scroll svg { flex: none; width: 13px; height: 13px; animation: walkon 1.8s var(--ease) infinite; }
 @keyframes walkon { 0%, 100% { transform: translateY(-2px); opacity: .55; } 50% { transform: translateY(3px); opacity: 1; } }
 .hs-br { display: none; }
@@ -302,6 +314,8 @@ h2 em { color: var(--amber); }
   .hud-hint { white-space: nowrap; padding: 7px 11px; letter-spacing: .04em; }
   .hud-scroll { align-self: stretch; gap: 8px; padding: 7px 11px; font-size: 10px; letter-spacing: .1em; }
   .hs-br { display: inline; }
+  /* end wall: the cue takes the whole row, centred */
+  #hud.at-end .hud-scroll { grid-column: 1 / -1; justify-self: center; white-space: nowrap; }
 }
 @media (max-width: 370px) {
   .hud-hint { font-size: 10.5px; letter-spacing: .02em; padding: 7px 10px; }
