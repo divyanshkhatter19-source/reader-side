@@ -269,27 +269,48 @@ h2 em { color: var(--amber); }
 .hud-pin { position: sticky; top: 0; height: calc(var(--vh) * 100); pointer-events: none; }
 #hud {
   position: absolute; left: 12px; right: 12px; bottom: calc(14px + var(--safe-b));
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 12px;
+  grid-template-areas: "empty empty" "info scroll" "hint scroll";
   pointer-events: none !important; transition: opacity .5s ease;
 }
 #hud.at-end { opacity: 0; }
-@media (max-width: 559px) { .hud-right { align-items: flex-start; } .hud-hint { text-align: left; } }
+@media (min-width: 760px) { #hud { left: 24px; right: 24px; bottom: calc(20px + var(--safe-b)); } }
 #hud > * { pointer-events: none !important; }
-.hud-left { display: flex; flex-direction: column; gap: 2px; text-shadow: 0 1px 12px rgba(255, 248, 236, .95), 0 0 2px rgba(255, 248, 236, .9); }
+.hud-left { grid-area: info; display: flex; flex-direction: column; gap: 2px; text-shadow: 0 1px 12px rgba(255, 248, 236, .95), 0 0 2px rgba(255, 248, 236, .9); }
 .hud-genre { font-family: var(--serif-d); font-size: 22px; font-weight: 600; color: var(--paper); line-height: 1.05; transition: color .4s; }
 #hud.fav .hud-genre { color: var(--amber); text-shadow: 0 1px 12px rgba(255, 248, 236, .95), 0 0 2px rgba(255, 248, 236, .9); }
 #hud.fav .hud-genre::after { content: "  ★ favourite genre"; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; vertical-align: middle; }
 .hud-count { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--muted); }
-.hud-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-.hud-hint {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.6; color: var(--paper-2); text-align: right;
+.hud-hint, .hud-scroll {
   padding: 7px 13px; border-radius: 14px; background: rgba(255, 250, 241, .78); border: 1px solid rgba(110, 80, 55, .14);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 8px 22px -14px rgba(90, 60, 35, .45);
 }
+.hud-hint { grid-area: hint; justify-self: start; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; line-height: 1.6; color: var(--paper-2); text-align: left; }
+/* "keep scrolling": scrolling is what walks you down the aisle */
+.hud-scroll {
+  grid-area: scroll; align-self: end; justify-self: end; margin: 0;
+  display: flex; align-items: center; gap: 9px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; color: var(--amber); text-align: right;
+}
+.hud-scroll svg { flex: none; width: 13px; height: 13px; animation: walkon 1.8s var(--ease) infinite; }
+@keyframes walkon { 0%, 100% { transform: translateY(-2px); opacity: .55; } 50% { transform: translateY(3px); opacity: 1; } }
+.hs-br { display: none; }
+@media (max-width: 559px) {
+  /* phones: the genre gets the full width, the two pills share the row below it */
+  #hud { grid-template-columns: auto auto; justify-content: space-between; grid-template-areas: "empty empty" "info info" "hint scroll"; gap: 10px 8px; }
+  .hud-left { align-self: end; }
+  .hud-hint { white-space: nowrap; padding: 7px 11px; letter-spacing: .04em; }
+  .hud-scroll { align-self: stretch; gap: 8px; padding: 7px 11px; font-size: 10px; letter-spacing: .1em; }
+  .hs-br { display: inline; }
+}
+@media (max-width: 370px) {
+  .hud-hint { font-size: 10.5px; letter-spacing: .02em; padding: 7px 10px; }
+  .hud-scroll { font-size: 9.5px; letter-spacing: .06em; padding: 7px 10px; gap: 6px; }
+}
 .hud-hint b { color: var(--paper); font-weight: 400; }
-.hud-empty { display: none; width: 100%; text-align: center; font-style: italic; color: var(--paper); margin: 0 0 calc(var(--vh) * 30); }
+.hud-empty { grid-area: empty; display: none; width: 100%; text-align: center; font-style: italic; color: var(--paper); margin: 0 0 calc(var(--vh) * 30); }
 #hud.empty .hud-empty { display: block; }
-#hud.empty .hud-left { visibility: hidden; }
+#hud.empty .hud-left, #hud.empty .hud-hint, #hud.empty .hud-scroll { visibility: hidden; }
 
 /* ── grid (global view & 2D library) ─────────────────────── */
 #library-grid-home { padding: 0 16px; }
