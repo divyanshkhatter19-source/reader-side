@@ -368,6 +368,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     const fe = f + (smooth(f) - f) * 0.75;
     const a = keys[i], b = keys[Math.min(n, i + 1)];
     let cx = lerp(a.cx, b.cx, fe), cy = lerp(a.cy, b.cy, fe), cz = lerp(a.cz, b.cz, fe);
+    // tall phone screens see less to the sides: stand nearer the book's side so it stays in frame
+    cx = lerp(cx, lerp(a.lx, b.lx, fe), 0.45 * portrait);
     // step around the favourite book instead of walking through it
     const fk = keys.find((k) => k.favZ !== undefined);
     if (fk) {
@@ -391,7 +393,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
   // ── interaction ───────────────────────────────────────────
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
-  let down = null, hovered = null, size = { w: 1, h: 1 };
+  let down = null, hovered = null, pressed = null, tapped = false, portrait = 0, size = { w: 1, h: 1 };
+  const setHover = (v) => { renderer.domElement.dataset.hover = v; renderer.domElement.style.cursor = v ? 'pointer' : ''; };
 
   function pick(x, y) {
     ndc.set((x / size.w) * 2 - 1, -(y / size.h) * 2 + 1);
@@ -415,6 +418,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
     pointerDown(e) {
       const hit = pick(e.clientX, e.clientY);
       down = { x: e.clientX, y: e.clientY, t: performance.now(), hit, o: hit ? objects[hit.object.userData.bookIndex] : null, lastX: e.clientX, dragged: false };
+      pressed = down.o; // a finger on a book lifts it, like the mouse hover does
+      if (pressed) setHover('book');
     },
     pointerMove(e) {
       if (down && down.o) {
@@ -422,13 +427,14 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
         if (Math.abs(e.clientX - down.x) > 10 && Math.abs(e.clientX - down.x) > Math.abs(e.clientY - down.y)) {
           down.dragged = true;
           down.o.wy += dx * 0.06; // drag to spin
+          setHover('drag');
         }
         down.lastX = e.clientX;
       }
-      if (e.pointerType === 'mouse') {
+      if (e.pointerType === 'mouse' && !(down && down.dragged)) {
         const hit = pick(e.clientX, e.clientY);
         hovered = hit ? objects[hit.object.userData.bookIndex] : null;
-        renderer.domElement.style.cursor = hovered ? 'pointer' : '';
+        setHover(hovered ? 'book' : '');
       }
     },
     pointerUp(e) {
@@ -438,15 +444,21 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
       if (down.o && !down.dragged && moved < 12 && quick) {
         const o = down.o;
         impulse(o, down.hit);
+        tapped = true;
         setTimeout(() => onOpen(o.book), 520);
       }
-      down = null;
+      down = null; pressed = null;
+      if (e.pointerType !== 'mouse') setHover('');
+      else setHover(hovered ? 'book' : '');
     },
-    pointerCancel() { down = null; },
+    pointerCancel() { down = null; pressed = null; setHover(''); },
+    pointerLeave() { if (!down) { hovered = null; setHover(''); } },
+    consumeTap() { const t = tapped; tapped = false; return t; },
     setFilter(match, animate = true) { return applyLayout(match, animate); },
     resize(w, h) {
       size = { w, h };
       camera.aspect = w / h;
+      portrait = Math.min(1, Math.max(0, (1 - w / h) / 0.5));
       camera.fov = w / h < 0.8 ? 64 : w / h < 1.2 ? 58 : 52;
       camera.updateProjectionMatrix();
     },
@@ -470,7 +482,7 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
           o.vy += (-30 * o.py - 4 * o.vy) * h; o.py += o.vy * h;
         }
         if (Math.abs(o.ry) > Math.PI * 4) o.ry -= Math.sign(o.ry) * Math.PI * 2;
-        const hv = o === hovered ? 1 : 0;
+        const hv = o === hovered || o === pressed ? 1 : 0;
         o.hover += (hv - o.hover) * 0.12;
         o.pivot.position.y = o.py + Math.sin(time * 0.9 + o.phase) * 0.035 + o.hover * 0.05;
         o.pivot.rotation.set(o.rx + Math.sin(time * 0.6 + o.phase) * 0.03, o.ry + o.hover * 0.12, o.rz);
@@ -489,7 +501,8 @@ export function createLibrary({ books, genres, tier, renderer, onOpen }) {
 
       const k = keys[Math.min(keys.length - 1, Math.max(0, idx))];
       const near = k && k.book ? k.book : (keys[1] && keys[1].book) || null;
-      return { book: near, index: Math.max(0, Math.min(visibleList.length - 1, idx - 1)), total: visibleList.length };
+      const end = idx >= keys.length - 1 && keys.length > 2; // at the end wall: no book in focus
+      return { book: near, index: Math.max(0, Math.min(visibleList.length - 1, idx - 1)), total: visibleList.length, end };
     },
     keysCount: () => keys.length,
   };

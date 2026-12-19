@@ -4,6 +4,7 @@ import { fontsReady, coverURL, loadCover, spineTone } from './covers.js';
 import { initCard, openCard } from './ui/card.js';
 import { buildGrid, filterGrid } from './ui/grid.js';
 import { initRant, initSuggest, dmWith, talkMessage } from './ui/contact.js';
+import { initFx } from './ui/fx.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -99,6 +100,12 @@ function initToolbar() {
     closeOverlay(); closeSheet();
     $(a.dataset.goto).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+
+  // when every chip fits, drop the "scroll for more" fade and centre them
+  const tbs = $('.tb-scroll');
+  const fit = () => tbs.classList.toggle('fits', tbs.scrollWidth <= tbs.clientWidth + 1);
+  addEventListener('resize', fit); fit();
+  if (document.fonts) document.fonts.ready.then(fit);
 
   // show the toolbar once the hero starts dissolving
   const tb = $('#toolbar');
@@ -234,6 +241,7 @@ async function boot() {
   if (!want3d) useFallback(reduced ? 'reduced motion' : !window.gsap ? 'gsap unavailable' : 'no WebGL');
 
   initLinks();
+  initFx();
   initCard();
   initToolbar();
   initRant();
@@ -270,7 +278,7 @@ async function boot() {
   } else root.classList.remove('loading');
 }
 
-function updateHud({ genre, index, total, fav }) {
+function updateHud({ genre, index, total, end }) {
   const g = GENRES.find((x) => x.id === genre);
   const hud = $('#hud');
   if (!hud) return;
@@ -278,6 +286,7 @@ function updateHud({ genre, index, total, fav }) {
   hud.classList.toggle('fav', !!(g && g.favourite));
   $('.hud-count', hud).textContent = total ? `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}` : '00 / 00';
   hud.classList.toggle('empty', !total);
+  hud.classList.toggle('at-end', !!end && !!total); // the end wall speaks for itself
 }
 
 boot();

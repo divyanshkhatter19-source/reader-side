@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { createHero } from './hero.js';
 import { createLiquid } from './liquid.js';
 import { createLibrary } from './library.js';
+import { motion, enableMotion } from '../ui/motion.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -75,12 +76,22 @@ export async function createWorld({ books, genres, match, onOpen, onHud }) {
   }
 
   // ── pointer ────────────────────────────────────────────────
-  const pointer = { x: -9999, y: -9999, ox: -9999, oy: -9999, nx: 0, ny: 0, active: false, tap: 0 };
+  const pointer = { x: -9999, y: -9999, ox: -9999, oy: -9999, nx: 0, ny: 0, active: false, tap: 0, mouse: false };
   const setP = (e) => {
     pointer.x = e.clientX; pointer.y = e.clientY;
     pointer.ox = e.clientX - W / 2; pointer.oy = H / 2 - e.clientY;
-    if (e.pointerType === 'mouse') { pointer.nx = (e.clientX / W) * 2 - 1; pointer.ny = (e.clientY / H) * 2 - 1; }
+    if (e.pointerType === 'mouse') { pointer.mouse = true; pointer.nx = (e.clientX / W) * 2 - 1; pointer.ny = (e.clientY / H) * 2 - 1; }
   };
+  // phones: tilting the phone looks around the aisle, the way moving the mouse does on a laptop
+  let tiltBase = null;
+  function phoneTilt() {
+    if (!motion.on || pointer.mouse) return;
+    if (!tiltBase) tiltBase = { b: motion.beta, g: motion.gamma };
+    tiltBase.b += (motion.beta - tiltBase.b) * 0.006; // slowly re-centres on how the phone is held
+    tiltBase.g += (motion.gamma - tiltBase.g) * 0.006;
+    pointer.nx += (clamp((motion.gamma - tiltBase.g) / 18, -1, 1) - pointer.nx) * 0.08;
+    pointer.ny += (clamp((motion.beta - tiltBase.b) / 18, -1, 1) - pointer.ny) * 0.08;
+  }
   addEventListener('pointermove', (e) => { setP(e); pointer.active = e.pointerType === 'mouse' || e.buttons > 0 || e.pressure > 0; }, { passive: true });
   addEventListener('pointerdown', (e) => { setP(e); pointer.active = true; pointer.tap = 1; }, { passive: true });
   addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') pointer.active = false; }, { passive: true });
@@ -91,6 +102,8 @@ export async function createWorld({ books, genres, match, onOpen, onHud }) {
   canvas.addEventListener('pointermove', (e) => library.pointerMove(e));
   canvas.addEventListener('pointerup', (e) => library.pointerUp(e));
   canvas.addEventListener('pointercancel', () => library.pointerCancel());
+  canvas.addEventListener('pointerleave', () => library.pointerLeave());
+  canvas.addEventListener('click', () => { if (library.consumeTap()) enableMotion(); }); // iOS asks inside a tap
 
   // ── loop ───────────────────────────────────────────────────
   let paused = false, running = false, last = performance.now(), time = 0;
@@ -121,11 +134,12 @@ export async function createWorld({ books, genres, match, onOpen, onHud }) {
     renderer.autoClear = false;
     renderer.clear();
     if (drawLib) {
+      phoneTilt();
       renderer.toneMappingExposure = 1.15;
       const hud = library.update(dt, time, travel, reveal, pointer, pr);
       renderer.render(library.scene, library.camera);
-      const key = hud.book ? `${hud.book.genre}|${hud.index}|${hud.total}` : `-|0|${hud.total}`;
-      if (key !== lastHud) { lastHud = key; onHud({ genre: hud.book && hud.book.genre, index: hud.index, total: hud.total }); }
+      const key = hud.book ? `${hud.book.genre}|${hud.index}|${hud.total}|${hud.end}` : `-|0|${hud.total}`;
+      if (key !== lastHud) { lastHud = key; onHud({ genre: hud.book && hud.book.genre, index: hud.index, total: hud.total, end: hud.end }); }
     }
     renderer.toneMappingExposure = 1;
     hero.update(dt, time, heroP, pointer);

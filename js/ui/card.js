@@ -1,13 +1,14 @@
 import { GENRES } from '../books.js';
 import { coverURL } from '../covers.js';
 import { dmWith, talkMessage } from './contact.js';
+import { motion, enableMotion } from './motion.js';
 
 const genreName = (id) => (GENRES.find((g) => g.id === id) || {}).name || id;
 const isFavGenre = (id) => !!(GENRES.find((g) => g.id === id) || {}).favourite;
 
 let layer, card, current, lastFocus, onCloseCb;
 const tilt = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
-let gyroAsked = false, gyroBase = null, gyroOn = false;
+let gyroBase = null, gyroOn = false;
 
 function setTiltTarget(nx, ny) { // -1..1
   tilt.tx = Math.max(-1, Math.min(1, nx));
@@ -15,6 +16,11 @@ function setTiltTarget(nx, ny) { // -1..1
 }
 
 function tiltLoop() {
+  if (motion.on) { // the phone's tilt, relative to how it was held when the card opened
+    if (!gyroBase) gyroBase = { b: motion.beta, g: motion.gamma };
+    gyroOn = true;
+    setTiltTarget((motion.gamma - gyroBase.g) / 22, (motion.beta - gyroBase.b) / 22);
+  }
   tilt.x += (tilt.tx - tilt.x) * 0.12;
   tilt.y += (tilt.ty - tilt.y) * 0.12;
   card.style.setProperty('--rx', `${(-tilt.y * 9).toFixed(2)}deg`);
@@ -22,24 +28,6 @@ function tiltLoop() {
   card.style.setProperty('--gx', `${(50 + tilt.x * 40).toFixed(1)}%`);
   card.style.setProperty('--gy', `${(40 + tilt.y * 40).toFixed(1)}%`);
   tilt.raf = requestAnimationFrame(tiltLoop);
-}
-
-function onOrient(e) {
-  if (e.gamma == null || e.beta == null) return;
-  if (!gyroBase) gyroBase = { b: e.beta, g: e.gamma };
-  gyroOn = true;
-  setTiltTarget((e.gamma - gyroBase.g) / 22, (e.beta - gyroBase.b) / 22);
-}
-
-function askGyro() {
-  // Must be called inside a tap (iOS asks permission once).
-  if (gyroAsked) return; gyroAsked = true;
-  if (!matchMedia('(pointer: coarse)').matches) return;
-  const D = window.DeviceOrientationEvent;
-  if (!D) return;
-  if (typeof D.requestPermission === 'function') {
-    D.requestPermission().then((s) => { if (s === 'granted') addEventListener('deviceorientation', onOrient); }).catch(() => {});
-  } else addEventListener('deviceorientation', onOrient);
 }
 
 export function initCard() {
@@ -64,7 +52,7 @@ export function initCard() {
 export function openCard(book, { onClose } = {}) {
   current = book; onCloseCb = onClose;
   lastFocus = document.activeElement;
-  askGyro();
+  enableMotion();
   gyroBase = null;
 
   const img = layer.querySelector('.card-cover img');
